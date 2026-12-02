@@ -344,6 +344,52 @@
       padding-top: 4px;
     }
 
+    /* DATE INPUT JJ/MM/AAAA WITH PICKER */
+    .date-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input-wrap input.date-fr {
+      padding-right: 34px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-picker-btn {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      padding: 0;
+    }
+
+    .date-picker-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .date-native-hidden {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      right: 0;
+      bottom: 0;
+    }
+
     /* REFERENCE NOTICE BAR */
     .ref-notice-bar {
       padding: 7px 14px;
@@ -1375,6 +1421,8 @@
       .cell-mini-actions,
       .check-row-tools,
       .section-banner-actions,
+      .date-picker-btn,
+      .date-native-hidden,
       .no-print {
         display: none !important;
       }
@@ -1821,8 +1869,12 @@
           <div class="meta-static">RETELEM - HASSI RMEL</div>
         </div>
         <div class="meta-cell">
-          <label class="meta-label" for="reportDate">Date</label>
-          <input type="date" id="reportDate" required />
+          <label class="meta-label" for="reportDate">Date (JJ/MM/AAAA)</label>
+          <div class="date-input-wrap">
+            <input type="text" id="reportDate" class="date-fr" placeholder="JJ/MM/AAAA" maxlength="10" required />
+            <button type="button" class="date-picker-btn" tabindex="-1" onclick="openNativeDatePicker('reportDate')" title="Choisir dans le calendrier">📅</button>
+            <input type="date" id="reportDate_picker" class="date-native-hidden" tabindex="-1" onchange="syncFromPicker('reportDate')" />
+          </div>
         </div>
       </div>
 
@@ -1906,8 +1958,12 @@
               <input type="text" id="contractorName" placeholder="Nom de l'inspecteur RETELEM" />
             </div>
             <div>
-              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date :</label>
-              <input type="date" id="contractorDate" />
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date (JJ/MM/AAAA) :</label>
+              <div class="date-input-wrap">
+                <input type="text" id="contractorDate" class="date-fr" placeholder="JJ/MM/AAAA" maxlength="10" />
+                <button type="button" class="date-picker-btn" tabindex="-1" onclick="openNativeDatePicker('contractorDate')" title="Choisir dans le calendrier">📅</button>
+                <input type="date" id="contractorDate_picker" class="date-native-hidden" tabindex="-1" onchange="syncFromPicker('contractorDate')" />
+              </div>
             </div>
           </div>
           <div>
@@ -1932,8 +1988,12 @@
               <input type="text" id="clientName" placeholder="Nom du représentant Sonatrach" />
             </div>
             <div>
-              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date :</label>
-              <input type="date" id="clientDate" />
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date (JJ/MM/AAAA) :</label>
+              <div class="date-input-wrap">
+                <input type="text" id="clientDate" class="date-fr" placeholder="JJ/MM/AAAA" maxlength="10" />
+                <button type="button" class="date-picker-btn" tabindex="-1" onclick="openNativeDatePicker('clientDate')" title="Choisir dans le calendrier">📅</button>
+                <input type="date" id="clientDate_picker" class="date-native-hidden" tabindex="-1" onchange="syncFromPicker('clientDate')" />
+              </div>
             </div>
           </div>
           <div>
@@ -2382,101 +2442,16 @@
         ]
       },
       plansFO: [
-        "Plan synoptique de 100Brx - Formation_FO",
-        "Plan synoptique de ATC-APPRO_FO",
-        "Plan synoptique de Backbone FO HRM_FO",
-        "Plan synoptique de BV20A_FO",
-        "Plan synoptique de BV24F_FO",
-        "Plan synoptique de CADM_FO"
-        
+        "PLN-FO-HR-001",
+        "PLN-FO-HR-002",
+        "PLN-FO-MOD0-01",
+        "PLN-FO-MOD1-01"
       ],
       plansCuivre: [
-        "100BRX-FORMATION PARK-TUBE-APR 01 ",
-        "100BRX-FORMATION PARK-TUBE-APR 02 ",
-        "100brx-formation_cf-labos-cu ",
-        "100brx-formation_cf-pedag-cu ",
-        "100brx-formation_cf-rec-cu ",
-        "approbation locaux techniques de telesurveillance ",
-        "ATC-APPRO-ATC_APR-MGZ-ANX-CU ",
-        "ATC-APPRO-ATC_APR-MGZ-CU ",
-        "ATC-APPRO-ATC_APR-REC-MTR-CU ",
-        "ATC-APPRO-ATC_BRX-BOOST-PH2_CU ",
-        "ATC-APPRO_ATC-AT-LOG_CU ",
-        "ATC-APPRO_ATC-CORROS_CU ",
-        "ATC-APPRO_ATC-DEP-TRNS_02_CU ",
-        "ATC-APPRO_ATC-ELC_CU ",
-        "ATC-APPRO_ATC-ELEC-LOG_CU ",
-        "ATC-APPRO_ATC-LOG-MEC_CU ",
-        "ATC-APPRO_ATC-LOG-STAS_01_CU ",
-        "ATC-APPRO_ATC-METHODE_CU ",
-        "ATC-APPRO_ATC-MN-MPP1-COMP_CU ",
-        "ATC-APPRO_ATC-MN-MPP4-CSTF_CU ",
-        "ATC-APPRO_ATC-SRV_COMP-CU ",
-        "ATC-APPRO_MEC_AUTO_CU ",
-        "ATC-APPRO_MPP4-PG_CU ",
-        "BV20-REC-CMS_ARM ",
-        "BV20A-PG01_CU ",
-        "BV24F CMS_CU ",
-        "BV24F EXT-CMS_CU ",
-        "BV24F-BV24F_PG01_CU ",
-        "BV24F-BV24F_PG03-CU ",
-        "BV24F-BVC24F_PG02-CU ",
-        "BV24F-BVF24F_PG-CU ",
-        "BV24F-REC_CU ",
-        "BV24F-SL_CU ",
-        "CADM BLOC1_CU markup ",
-        "CADM BLOC1_CU ",
-        "CADM BLOC2_CU ",
-        "CADM BLOC3_CU ",
-        "CADM BLOC4_CU ",
-        "CADM BLOC5_CU ",
-        "CADM BLOC6_CU ",
-        "CADM BLOC7_CU ",
-        "CADM BLOC8_CU ",
-        "CADM PG_ancien_CU ",
-        "CADM-AEROPORT_CU ",
-        "CADM_BLOC6_CU ",
-        "CADM_FIR-REC_CU ",
-        "MMS-CCR BV20-REC-CMS_CU ",
-        "MMS-CCR_FIR_CU ",
-        "MMS-CCR_PG Nouveau_CU ",
-        "MPP2-SCS_HRSUD_MN_CU ",
-        "MPP2-SCS_HRSUD_SC_CU ",
-        "MPP2-SCS_HRSUD_SE_CU ",
-        "MPP2-SCS_MPP2_MN_CU ",
-        "MPP2-SCS_mpp2_SC_CU ",
-        "MPP2-SCS_mpp2_SE_CU ",
-        "MPP3-SCN_MPP3_MN_CU ",
-        "MPP3-SCN_MPP3_SC_CU ",
-        "MPP3-SCN_MPP3_SE_CU ",
-        "MPP4 DIR MN PhaseB-SC_CU ",
-        "MPP4-BLOC MN MPP0-LABO_CU ",
-        "MPP4-BLOC MN MPP1-LABO_CU ",
-        "MPP4-DIR MN MPP0-LABO_CU ",
-        "MPP4-DIR MN-DIR-MN_CU ",
-        "MPP4-DIR MN-MPP1_SC_CU ",
-        "MPP4-DIR MN-PhaseB-EXT-SC ",
-        "MPP4-DIR MN_CSTF-RDC-SC_CU ",
-        "MPP4-DIR MN_CSTF-SC_CU ",
-        "MPP4-DIR MN_MPP04-SC_CU ",
-        "MPP4-DIR MN_SBC-SC_CU ",
-        "MPP4-DIR- MN-MPP0-AT-MN_CU ",
-        "MPP4-DIRMN_CSTF-EXT-SC_CU ",
-        "MPP4-DIRMN_CSTF-PG_CU ",
-        "MPP4-DIRMN_CSTF-SC_CU ",
-        "MPP4-DIRMN_CTH1-SC_CU ",
-        "MPP4-DIRMN_MPP0-OLD-SC_CU ",
-        "MPP4-DIRMN_MPP0-SC_CU ",
-        "MPP4-DIRMN_SRGA-2_CU ",
-        "MPP4-DIRMN_SRGA-MN_CU ",
-        "MPP4-DIRMN_SRGA-OLD-CTH1 ",
-        "MPP4-DIRMN_SRGA-PG_CU ",
-        "MPP4-DIRMN_SRGA-SC_CU ",
-        "MPP4-DIRMN_SRGA-SE_CU ",
-        "STEP_1ERE_CU_02 ",
-        "STEP_PG_CU_03 ",
-        "STEP_RDC_CU_01 "
-
+        "PLN-CU-HR-001",
+        "PLN-CU-HR-002",
+        "PLN-CU-MOD0-01",
+        "PLN-CU-MOD1-01"
       ]
     };
 
@@ -2491,10 +2466,106 @@
     let activeCatalogTab = "zones";
 
     /* =================================================================
+       DATE HELPERS (FORMAT JJ/MM/AAAA)
+       ================================================================= */
+    function isoToFr(isoStr) {
+      if (!isoStr) return "";
+      const m = String(isoStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+      return String(isoStr).trim();
+    }
+
+    function frToIso(frStr) {
+      if (!frStr) return "";
+      const s = String(frStr).trim();
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (isoMatch) return s;
+      const frMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!frMatch) return s;
+      const dd = parseInt(frMatch[1], 10);
+      const mm = parseInt(frMatch[2], 10);
+      const yyyy = parseInt(frMatch[3], 10);
+      if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return s;
+      const dObj = new Date(yyyy, mm - 1, dd);
+      if (dObj.getFullYear() !== yyyy || dObj.getMonth() !== mm - 1 || dObj.getDate() !== dd) {
+        return s;
+      }
+      return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+    }
+
+    function getTodayFr() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function setFrDateInput(inputId, val) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const frVal = isoToFr(val);
+      el.value = frVal;
+      const picker = document.getElementById(inputId + "_picker");
+      if (picker) {
+        const iso = frToIso(frVal);
+        picker.value = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : "";
+      }
+    }
+
+    function openNativeDatePicker(inputId) {
+      const el = document.getElementById(inputId);
+      const picker = document.getElementById(inputId + "_picker");
+      if (!picker) return;
+      if (el && el.value) {
+        const iso = frToIso(el.value);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) picker.value = iso;
+      }
+      if (typeof picker.showPicker === "function") {
+        picker.showPicker();
+      } else {
+        picker.click();
+      }
+    }
+
+    function syncFromPicker(inputId) {
+      const picker = document.getElementById(inputId + "_picker");
+      const el = document.getElementById(inputId);
+      if (picker && el && picker.value) {
+        el.value = isoToFr(picker.value);
+      }
+    }
+
+    function attachDateMaskHandlers() {
+      document.querySelectorAll("input.date-fr").forEach(input => {
+        input.addEventListener("input", () => {
+          let digits = input.value.replace(/\D/g, "").slice(0, 8);
+          let formatted = "";
+          if (digits.length > 0) formatted += digits.slice(0, 2);
+          if (digits.length > 2) formatted += "/" + digits.slice(2, 4);
+          if (digits.length > 4) formatted += "/" + digits.slice(4, 8);
+          input.value = formatted;
+        });
+
+        input.addEventListener("blur", () => {
+          const val = input.value.trim();
+          if (!val) return;
+          const iso = frToIso(val);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            input.value = isoToFr(iso);
+            const picker = document.getElementById(input.id + "_picker");
+            if (picker) picker.value = iso;
+          }
+        });
+      });
+    }
+
+    /* =================================================================
        2. INITIALIZATION
        ================================================================= */
     document.addEventListener("DOMContentLoaded", () => {
       loadConfigFromStorage();
+      attachDateMaskHandlers();
       initSignaturePad("sigContractor", "phContractor");
       initSignaturePad("sigClient", "phClient");
       renderInfoGrid();
@@ -2508,7 +2579,6 @@
         const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
         if (saved && Array.isArray(saved.metrics) && Array.isArray(saved.checklist)) {
           REPORT_CONFIG = saved;
-          // Ensure typeDisjoncteur exists if loading older saved config
           if (!REPORT_CONFIG.metrics.some(m => m.id === "typeDisjoncteur" || m.type === "disj_triple")) {
             REPORT_CONFIG.metrics.push({ id: "typeDisjoncteur", label: "Type de disjoncteur", type: "disj_triple", unit: "" });
             saveConfigToStorage();
@@ -2843,7 +2913,6 @@
       const grid = document.getElementById("dynamicInfoGrid");
       grid.innerHTML = "";
 
-      // Top fields: Zone, Site/Bloc (filtered by Zone), Plan FO, Plan Cuivre, Model/Type Armoire
       const comboFields = [
         { id: "zone", label: "Zone", catalogKey: "zones", placeholder: "Choisir ou saisir Zone..." },
         { id: "site", label: "Site/Bloc", catalogKey: "sitesByZone", placeholder: "Choisir ou saisir Site/Bloc..." },
@@ -2872,7 +2941,6 @@
         grid.appendChild(cell);
       });
 
-      // Model/Type Armoire (Dropdown: A(42U), B(32U), C(26U), D(7U))
       const armoireCell = document.createElement("div");
       armoireCell.className = "info-cell";
       armoireCell.innerHTML = `
@@ -2889,7 +2957,6 @@
       `;
       grid.appendChild(armoireCell);
 
-      // Remaining metrics from PDF + Type de disjoncteur
       REPORT_CONFIG.metrics.forEach((m, idx) => {
         const cell = document.createElement("div");
         cell.className = "info-cell";
@@ -3205,12 +3272,10 @@
         const num = index + 1;
         const state = checkStates[num] || "";
 
-        // Category Banner
         if (item.category !== lastCategory) {
           lastCategory = item.category;
           const catDiv = document.createElement("div");
 
-          // Page break right before "Panneau de brassage" (strict 2 pages: 1/2 and 2/2)
           if (item.category === "Panneau de brassage") {
             const p1EndWrap = document.createElement("div");
             p1EndWrap.className = "page1-end-footer print-page-footer";
@@ -3501,6 +3566,9 @@
     function collectFormData() {
       const suffix = document.getElementById("reportNumSuffix").value.trim();
       const fullNumber = suffix ? `${REPORT_PREFIX}${suffix}` : REPORT_PREFIX;
+      const dateFr = document.getElementById("reportDate").value.trim();
+      const contractorDateFr = document.getElementById("contractorDate").value.trim();
+      const clientDateFr = document.getElementById("clientDate").value.trim();
 
       const metricsData = {};
       REPORT_CONFIG.metrics.forEach(m => {
@@ -3524,7 +3592,8 @@
         reportPrefix: REPORT_PREFIX,
         reportNumSuffix: suffix,
         reportNumber: fullNumber,
-        date: document.getElementById("reportDate").value,
+        date: frToIso(dateFr),
+        dateFr: dateFr,
         zone: document.getElementById("zone").value.trim(),
         site: document.getElementById("site").value.trim(),
         planFO: document.getElementById("planFO").value.trim(),
@@ -3537,12 +3606,14 @@
         result: inspectionResult,
         contractor: {
           name: document.getElementById("contractorName").value.trim(),
-          date: document.getElementById("contractorDate").value,
+          date: frToIso(contractorDateFr),
+          dateFr: contractorDateFr,
           signature: getSignatureData("sigContractor")
         },
         client: {
           name: document.getElementById("clientName").value.trim(),
-          date: document.getElementById("clientDate").value,
+          date: frToIso(clientDateFr),
+          dateFr: clientDateFr,
           signature: getSignatureData("sigClient")
         },
         updatedAt: new Date().toISOString()
@@ -3577,11 +3648,11 @@
 
     function newReport(silent = false) {
       currentReportId = null;
-      const today = new Date().toISOString().split("T")[0];
+      const todayFr = getTodayFr();
       const nextNum = computeNextReportSuffix();
 
       document.getElementById("reportNumSuffix").value = nextNum;
-      document.getElementById("reportDate").value = today;
+      setFrDateInput("reportDate", todayFr);
       document.getElementById("zone").value = "";
       document.getElementById("site").value = "";
       document.getElementById("site").placeholder = "Choisir ou saisir Site/Bloc...";
@@ -3603,9 +3674,9 @@
 
       document.getElementById("remarks").value = "";
       document.getElementById("contractorName").value = "";
-      document.getElementById("contractorDate").value = today;
+      setFrDateInput("contractorDate", todayFr);
       document.getElementById("clientName").value = "";
-      document.getElementById("clientDate").value = today;
+      setFrDateInput("clientDate", todayFr);
 
       checkStates = {};
       renderChecklist(false);
@@ -3631,7 +3702,7 @@
       }
 
       document.getElementById("reportNumSuffix").value = suffix;
-      document.getElementById("reportDate").value = rec.date || "";
+      setFrDateInput("reportDate", rec.dateFr || rec.date || "");
       document.getElementById("zone").value = rec.zone || "";
       const combinedSite = rec.bloc && rec.site && !rec.site.includes(rec.bloc)
         ? `${rec.site} / ${rec.bloc}`
@@ -3667,11 +3738,11 @@
       setInspectionResult(rec.result || "", true);
 
       document.getElementById("contractorName").value = rec.contractor?.name || "";
-      document.getElementById("contractorDate").value = rec.contractor?.date || "";
+      setFrDateInput("contractorDate", rec.contractor?.dateFr || rec.contractor?.date || "");
       loadSignatureData("sigContractor", rec.contractor?.signature || "");
 
       document.getElementById("clientName").value = rec.client?.name || "";
-      document.getElementById("clientDate").value = rec.client?.date || "";
+      setFrDateInput("clientDate", rec.client?.dateFr || rec.client?.date || "");
       loadSignatureData("sigClient", rec.client?.signature || "");
 
       closeModal("dbModal");
@@ -3703,7 +3774,7 @@
       const catalog = getCatalog();
       const payload = {
         app: "Sonatrach-RETELEM-Inspection-Globale",
-        version: "4.1",
+        version: "4.2",
         exportedAt: new Date().toISOString(),
         totalReports: db.length,
         config: REPORT_CONFIG,
@@ -3777,6 +3848,9 @@
                 : (rep.site || rep.bloc || "");
               rep.site = repSiteBloc;
               delete rep.bloc;
+              if (rep.date && !rep.dateFr) rep.dateFr = isoToFr(rep.date);
+              if (rep.contractor?.date && !rep.contractor.dateFr) rep.contractor.dateFr = isoToFr(rep.contractor.date);
+              if (rep.client?.date && !rep.client.dateFr) rep.client.dateFr = isoToFr(rep.client.date);
               map.set(rep.id, rep);
               autoLearnCatalogValues(rep.zone, repSiteBloc, rep.planFO, rep.planCuivre);
             }
@@ -3817,7 +3891,8 @@
       const summary = document.getElementById("dbSummaryInfo");
 
       const filtered = db.filter(r => {
-        const hay = `${r.reportNumber} ${r.zone} ${r.site || ""} ${r.bloc || ""} ${r.planFO || ""} ${r.planCuivre || ""} ${r.modelArmoire || ""} ${r.date} ${r.result}`.toLowerCase();
+        const dispDate = r.dateFr || isoToFr(r.date || "");
+        const hay = `${r.reportNumber} ${r.zone} ${r.site || ""} ${r.bloc || ""} ${r.planFO || ""} ${r.planCuivre || ""} ${r.modelArmoire || ""} ${dispDate} ${r.date || ""} ${r.result}`.toLowerCase();
         return hay.includes(query);
       });
 
@@ -3844,12 +3919,13 @@
         }
 
         const isActive = r.id === currentReportId ? "active-record" : "";
+        const dispDate = r.dateFr || isoToFr(r.date || "") || "—";
         return `
           <div class="db-item ${isActive}">
             <div class="db-item-info">
               <h4>${escapeHtml(r.reportNumber)} <span class="badge-pill ${badgeClass}">${badgeLabel}</span></h4>
               <div class="db-item-meta">
-                <span>📅 ${escapeHtml(r.date || "—")}</span>
+                <span>📅 ${escapeHtml(dispDate)}</span>
                 <span>📍 Zone: <strong>${escapeHtml(r.zone || "—")}</strong></span>
                 <span>🏭 Site/Bloc: <strong>${escapeHtml(r.site || r.bloc || "—")}</strong></span>
                 <span>🗄️ Armoire: <strong>${escapeHtml(r.modelArmoire || "—")}</strong></span>
