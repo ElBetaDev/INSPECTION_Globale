@@ -1,0 +1,3884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Rapport d'Inspection Globale — Sonatrach / RETELEM</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-dark: #092642;
+      --primary-light: #e8f1fa;
+      --accent: #f37021;
+      --accent-soft: #fff3eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --text-notice: #0F391B;
+      --border: #cbd5e1;
+      --border-dark: #1e293b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --na: #475569;
+      --na-bg: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* TOP APP BAR */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .app-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      opacity: 0.85;
+      margin: 0;
+    }
+
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #dc5f14;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .btn-xs {
+      padding: 3px 6px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+
+    /* CONFIGURATION TOOLBAR */
+    .config-bar {
+      max-width: 1060px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    .config-bar-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .config-bar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .config-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1060px;
+      margin: 12px auto;
+      padding: 0 12px;
+    }
+
+    /* REPORT SHEET */
+    .report-sheet {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border-dark);
+      overflow: visible;
+    }
+
+    /* OFFICIAL HEADER */
+    .doc-header {
+      display: grid;
+      grid-template-columns: 110px 1fr 110px;
+      border-bottom: 1.5px solid var(--border-dark);
+      background: #fff;
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+    }
+
+    .logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .logo-box.left {
+      border-right: 1.5px solid var(--border-dark);
+    }
+
+    .logo-box.right {
+      border-left: 1.5px solid var(--border-dark);
+    }
+
+    .logo-box svg,
+    .logo-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .retelem-wordmark {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #163d6e;
+      letter-spacing: 0.8px;
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .contract-line {
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border-dark);
+      background: #f8fafc;
+      color: var(--primary-dark);
+    }
+
+    .project-line {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--border-dark);
+      color: var(--text);
+    }
+
+    .report-title-line {
+      padding: 9px 12px;
+      background: var(--primary-light);
+    }
+
+    .report-title-line h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
+
+    /* META BAR */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1.4fr 1fr;
+      border-bottom: 1.5px solid var(--border-dark);
+      background: #fff;
+    }
+
+    .meta-cell {
+      padding: 9px 12px;
+      border-right: 1.5px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-static {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 4px;
+    }
+
+    /* REFERENCE NOTICE BAR */
+    .ref-notice-bar {
+      padding: 7px 14px;
+      background: #f8fafc;
+      border-bottom: 1.5px solid var(--border-dark);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-notice);
+      text-align: center;
+    }
+
+    /* PREFIX INPUT GROUP */
+    .prefix-input-group {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .prefix-input-group:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 104, 0.12);
+    }
+
+    .prefix-tag {
+      background: #eef2f6;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 9px;
+      border-right: 1.5px solid var(--border);
+      user-select: none;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .prefix-input-group input {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding-left: 8px;
+      font-weight: 700;
+    }
+
+    /* SECTION HEADERS */
+    .section-banner {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--border-dark);
+    }
+
+    .section-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .section-banner-sub {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: none;
+      opacity: 0.9;
+    }
+
+    /* GENERAL INFO GRID (3 COLUMNS LIKE PDF) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1.5px solid var(--border-dark);
+    }
+
+    .info-cell {
+      padding: 9px 11px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      background: #fff;
+    }
+
+    .info-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .info-cell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .info-cell label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .cell-mini-actions {
+      display: inline-flex;
+      gap: 3px;
+      opacity: 0.85;
+    }
+
+    .mini-icon-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .mini-icon-btn.del {
+      color: var(--danger);
+    }
+
+    .mini-icon-btn.del:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    /* MULTI-SUBFIELD GRID (CABLES & BREAKERS) */
+    .elec-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .elec-subgrid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .elec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 5px;
+    }
+
+    .elec-item span {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-align: center;
+    }
+
+    .elec-item input {
+      padding: 5px 5px;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    /* AUTOCOMPLETE COMBOBOX */
+    .combo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .combo-wrap input {
+      padding-right: 32px;
+    }
+
+    .combo-toggle {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .combo-toggle:hover {
+      background: var(--primary-light);
+    }
+
+    .combo-dropdown {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 60;
+      display: none;
+    }
+
+    .combo-dropdown.open {
+      display: block;
+    }
+
+    .combo-option {
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .combo-option:last-child {
+      border-bottom: none;
+    }
+
+    .combo-option:hover,
+    .combo-option.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .combo-option-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .combo-option-tools {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .combo-tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 10.5px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .combo-tool-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .combo-tool-btn.del:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .input-with-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 104, 0.12);
+    }
+
+    /* CHECKLIST SECTION */
+    .checklist-toolbar {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .check-category-header {
+      background: #e2e8f0;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-bottom: 1.5px solid var(--border-dark);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto 200px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      gap: 10px;
+      transition: background 0.15s;
+    }
+
+    .check-row:hover {
+      background: #f8fafc;
+    }
+
+    .check-row.status-N {
+      background: #fff5f5;
+    }
+
+    .check-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check-desc-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .check-desc {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .extra-inline-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      max-width: 360px;
+    }
+
+    .extra-inline-field span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .extra-inline-field input {
+      padding: 4px 8px;
+      font-size: 13px;
+      height: 30px;
+    }
+
+    .check-row-tools {
+      display: flex;
+      gap: 4px;
+    }
+
+    /* SEGMENTED STATUS BUTTONS (P / N / NA) */
+    .status-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .status-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      text-align: center;
+      user-select: none;
+    }
+
+    .status-btn:hover {
+      border-color: #94a3b8;
+    }
+
+    .status-btn.active-P {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
+    }
+
+    .status-btn.active-N {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
+    }
+
+    .status-btn.active-NA {
+      background: var(--na);
+      border-color: var(--na);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(71, 85, 105, 0.3);
+    }
+
+    /* REMARKS & RESULT */
+    .remarks-section {
+      padding: 12px 14px;
+      border-bottom: 1.5px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-footer-line {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+    }
+
+    .result-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+
+    .result-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .result-choice.selected-positive {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .result-choice.selected-negative {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* SIGNATURES SECTION */
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: #fff;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .sig-col {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sig-col:first-child {
+      border-right: 1.5px solid var(--border-dark);
+    }
+
+    .sig-header {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #0027FF;
+      text-transform: uppercase;
+    }
+    
+    .sig-header1 {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #FF4800;
+      text-transform: uppercase;
+    }
+
+    .sig-meta-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .sig-pad-wrapper {
+      position: relative;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      background: #fcfcfd;
+      height: 105px;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .sig-pad-wrapper canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .sig-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* FLOATING BOTTOM ACTION BAR */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+      z-index: 90;
+    }
+
+    .bottom-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-indicator {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bottom-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-card.modal-sm {
+      max-width: 520px;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--primary-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .catalog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .db-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .db-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .db-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .db-item.active-record {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .db-item-info h4 {
+      margin: 0 0 4px 0;
+      font-size: 14.5px;
+      color: var(--primary-dark);
+    }
+
+    .db-item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-ko {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PRINT PAGE FOOTER (HIDDEN ON SCREEN, SHOWN IN PRINT ON 2 PAGES) */
+    .print-page-footer {
+      display: none;
+    }
+
+    /* RESPONSIVE SMARTPHONE ADAPTATIONS */
+    @media (max-width: 768px) {
+      .doc-header {
+        grid-template-columns: 78px 1fr 78px;
+      }
+      .logo-box {
+        padding: 6px 4px;
+      }
+      .retelem-wordmark {
+        font-size: 9px;
+      }
+      .contract-line {
+        font-size: 11.5px;
+        padding: 5px 6px;
+      }
+      .project-line {
+        font-size: 11px;
+        padding: 5px 6px;
+      }
+      .report-title-line h1 {
+        font-size: 14px;
+      }
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .meta-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .meta-cell:last-child {
+        border-bottom: none;
+      }
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .info-cell:nth-child(3n) {
+        border-right: 1px solid var(--border);
+      }
+      .info-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .check-row {
+        grid-template-columns: 32px 1fr auto;
+        gap: 8px;
+      }
+      .status-group {
+        grid-column: 1 / -1;
+        margin-top: 2px;
+      }
+      .status-btn {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      .signatures-grid {
+        grid-template-columns: 1fr;
+      }
+      .sig-col:first-child {
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-dark);
+      }
+      .status-indicator span.hide-xs {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-cell {
+        border-right: none !important;
+      }
+      .app-title {
+        font-size: 13.5px;
+      }
+      .btn {
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+      .prefix-tag {
+        font-size: 11.5px;
+        padding: 7px 6px;
+      }
+      .sig-meta-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =================================================================
+       STRICT 2-PAGE A4 PRINT STYLESHEET (NUMÉROTÉ 1/2 ET 2/2)
+       ================================================================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 4mm 5mm 4mm 5mm;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        font-size: 6.8pt !important;
+        line-height: 1.05 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .app-bar,
+      .config-bar,
+      .bottom-bar,
+      .checklist-toolbar,
+      .sig-tools,
+      .sig-placeholder,
+      .combo-toggle,
+      .combo-dropdown,
+      .cell-mini-actions,
+      .check-row-tools,
+      .section-banner-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .report-sheet {
+        box-shadow: none !important;
+        border: 1.2px solid #000 !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+
+      /* HEADER (PAGE 1 TOP) */
+      .doc-header {
+        grid-template-columns: 62px 1fr 62px !important;
+        border-bottom: 1px solid #000 !important;
+        border-radius: 0 !important;
+      }
+
+      .logo-box {
+        padding: 1.5px 2px !important;
+      }
+
+      .logo-box.left {
+        border-right: 1px solid #000 !important;
+      }
+
+      .logo-box.right {
+        border-left: 1px solid #000 !important;
+      }
+
+      .logo-box svg,
+      .logo-box img {
+        max-height: 32px !important;
+        width: auto !important;
+      }
+
+      .retelem-wordmark {
+        font-size: 6.2pt !important;
+        margin-top: 0 !important;
+      }
+
+      .contract-line {
+        padding: 1px 4px !important;
+        font-size: 7.2pt !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .project-line {
+        padding: 1px 4px !important;
+        font-size: 6.7pt !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .report-title-line {
+        padding: 1.5px 4px !important;
+        background: #e8f1fa !important;
+      }
+
+      .report-title-line h1 {
+        font-size: 8.8pt !important;
+        margin: 0 !important;
+      }
+
+      /* META BAR */
+      .meta-grid {
+        grid-template-columns: 1.45fr 1.65fr 0.9fr !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .meta-cell {
+        padding: 1.5px 4px !important;
+        border-right: 1px solid #000 !important;
+        gap: 0 !important;
+      }
+
+      .meta-label {
+        font-size: 6pt !important;
+        color: #334155 !important;
+      }
+
+      .meta-static {
+        font-size: 7.2pt !important;
+        padding-top: 0 !important;
+      }
+
+      .ref-notice-bar {
+        padding: 1.5px 4px !important;
+        font-size: 6.4pt !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .prefix-input-group {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      .prefix-tag {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        font-size: 7.2pt !important;
+        color: #000 !important;
+      }
+
+      .prefix-input-group input {
+        padding: 0 !important;
+        font-size: 7.2pt !important;
+        height: 11px !important;
+      }
+
+      /* SECTION BANNERS */
+      .section-banner {
+        background: #0f3d68 !important;
+        color: #fff !important;
+        padding: 1.5px 6px !important;
+        font-size: 7.2pt !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      /* INFORMATION GENERALE (8 ROWS x 3 COLS = 24 CELLS ULTRA-COMPACT) */
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        border-bottom: 1px solid #000 !important;
+      }
+
+      .info-cell {
+        padding: 1px 3.5px !important;
+        border-right: 1px solid #000 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        gap: 0 !important;
+      }
+
+      .info-cell:nth-child(3n) {
+        border-right: none !important;
+      }
+
+      .info-cell label {
+        font-size: 6pt !important;
+        line-height: 1 !important;
+      }
+
+      .elec-subgrid {
+        gap: 1.5px !important;
+      }
+
+      .elec-item {
+        padding: 0 2px !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 2px !important;
+      }
+
+      .elec-item span {
+        font-size: 5.3pt !important;
+        line-height: 1 !important;
+      }
+
+      .elec-item input {
+        height: 9.5px !important;
+        font-size: 6.2pt !important;
+        padding: 0 !important;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      select {
+        border: none !important;
+        border-bottom: 1px dotted #64748b !important;
+        border-radius: 0 !important;
+        padding: 0 2px !important;
+        font-size: 6.8pt !important;
+        font-weight: 700 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        height: 11px !important;
+        line-height: 1 !important;
+      }
+
+      .unit-tag {
+        padding: 0 2px !important;
+        font-size: 6pt !important;
+        border: none !important;
+        background: transparent !important;
+      }
+
+      /* CHECKLIST ITEMS */
+      .check-category-header {
+        padding: 1.5px 6px !important;
+        font-size: 7pt !important;
+        background: #e2e8f0 !important;
+        border-bottom: 1px solid #000 !important;
+        border-top: 1px solid #000 !important;
+      }
+
+      .check-row {
+        grid-template-columns: 17px 1fr 86px !important;
+        padding: 1px 4px !important;
+        gap: 3px !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      /* EXACT 2-PAGE SPLIT: PAGE 1/2 ENDS AT ITEM 18, PAGE 2/2 STARTS AT PANNEAU DE BRASSAGE (ITEM 19) */
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: page !important;
+        border-top: none !important;
+      }
+
+      .print-page-footer {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2px 7px !important;
+        font-size: 7pt !important;
+        font-weight: 800;
+        color: #000;
+        background: #f8fafc;
+        border-top: 1px solid #000;
+      }
+
+      .check-num {
+        width: 14px !important;
+        height: 13px !important;
+        font-size: 6.3pt !important;
+        border-radius: 2px !important;
+      }
+
+      .check-desc {
+        font-size: 6.45pt !important;
+        line-height: 1.04 !important;
+      }
+
+      .extra-inline-field {
+        margin-top: 0.5px !important;
+        gap: 3px !important;
+      }
+
+      .extra-inline-field span {
+        font-size: 6.2pt !important;
+      }
+
+      .extra-inline-field input {
+        height: 10.5px !important;
+        font-size: 6.5pt !important;
+      }
+
+      .status-group {
+        gap: 2px !important;
+      }
+
+      .status-btn {
+        padding: 0.5px 2px !important;
+        font-size: 6.2pt !important;
+        line-height: 1.05 !important;
+        border-radius: 2px !important;
+        border: 1px solid #64748b !important;
+      }
+
+      /* PAGE 2 CONTENT: ITEMS 19-24 + REMARQUES + RESULTAT + SIGNATURES (ALL ON PAGE 2/2, NO PAGE 3) */
+      .remarks-section {
+        padding: 6px 8px !important;
+        border-bottom: 1px solid #000 !important;
+        gap: 6px !important;
+      }
+
+      .remarks-box label {
+        font-size: 7.5pt !important;
+      }
+
+      textarea {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 3px !important;
+        padding: 4px 6px !important;
+        font-size: 7.5pt !important;
+        height: 95px !important;
+        min-height: 95px !important;
+        max-height: 95px !important;
+        resize: none !important;
+      }
+
+      .legend-footer-line {
+        padding: 3px 6px !important;
+        font-size: 7.2pt !important;
+      }
+
+      .result-bar {
+        padding: 5px 8px !important;
+        border: 1px solid #000 !important;
+        border-radius: 4px !important;
+      }
+
+      .result-title {
+        font-size: 7.8pt !important;
+      }
+
+      .result-choice {
+        padding: 2px 10px !important;
+        font-size: 7.8pt !important;
+        border-width: 1px !important;
+      }
+
+      .signatures-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .sig-col {
+        padding: 6px 8px !important;
+        gap: 4px !important;
+      }
+
+      .sig-col:first-child {
+        border-right: 1px solid #000 !important;
+      }
+
+      .sig-header {
+        padding: 3px !important;
+        font-size: 7.6pt !important;
+        border-radius: 3px !important;
+      }
+
+      .sig-meta-row label {
+        font-size: 7pt !important;
+      }
+
+      .sig-pad-wrapper {
+        height: 68px !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 3px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION & DB BAR -->
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="app-title-group">
+        <span class="app-badge">QC-INF-Glob</span>
+        <div>
+          <p class="app-title">Rapport d'Inspection Globale — Sonatrach / RETELEM</p>
+          <p class="app-subtitle">Hassi R'mel • Base locale & Export JSON</p>
+        </div>
+      </div>
+      <div class="app-actions">
+        <button type="button" class="btn btn-light" onclick="newReport()" title="Nouveau rapport">
+          <span>+ Nouveau</span>
+        </button>
+        <button type="button" class="btn btn-light" onclick="openDbModal()" title="Base de données des rapports">
+          <span>🗄️ Base (<span id="dbCountBadge">0</span>)</span>
+        </button>
+        <button type="button" class="btn btn-light" onclick="exportDatabase()" title="Exporter toute la base (rapports + configuration + listes)">
+          <span>⬇️ Export</span>
+        </button>
+        <button type="button" class="btn btn-light" onclick="triggerImport()" title="Importer JSON">
+          <span>⬆️ Import</span>
+        </button>
+        <button type="button" class="btn btn-accent" onclick="window.print()" title="Imprimer sur 2 pages (1/2 et 2/2)">
+          <span>🖨️ Imprimer </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="importDatabase(event)" />
+
+  <!-- CONFIGURATION BAR -->
+  <div class="config-bar no-print">
+    <div class="config-bar-card">
+      <div class="config-bar-title">
+        <span>📋 Modèle unique : <strong>Rapport d'inspection Globale (QC-INF-Glob)</strong></span>
+      </div>
+      <div class="config-bar-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openCatalogModal('zones')">📍 Listes (Zone / Site/Bloc / Plan FO / Plan Cuivre)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openMetricModal('add')">+ Article Info Générale</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openChecklistItemModal('add')">+ Ligne Vérification</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN REPORT FORM -->
+  <main class="container">
+    <form id="inspectionForm" class="report-sheet" onsubmit="event.preventDefault(); saveCurrentReport();">
+      
+      <!-- OFFICIAL HEADER WITH SONATRACH & RETELEM LOGOS -->
+      <div class="doc-header">
+        <!-- LOGO SONATRACH -->
+        <div class="logo-box left">
+          <img src="sonatrach.png" alt="Sonatrach" style="width:74px; max-height:92px;" />
+        </div>
+
+        <!-- CENTER CONTRACT & TITLE -->
+        <div class="header-center">
+          <div class="contract-line">Contrat N°I-002-INF-2024</div>
+          <div class="project-line">
+            Projet « Rénovation et Extension du Réseau Informatique et Transmission de Données de la Région DP de Hassi R'mel »
+          </div>
+          <div class="report-title-line">
+            <h1>RAPPORT D'INSPECTION Globale</h1>
+          </div>
+        </div>
+
+        <!-- LOGO RETELEM -->
+        <div class="logo-box right">
+          <svg viewBox="0 0 200 200" width="74" xmlns="http://www.w3.org/2000/svg" aria-label="RETELEM">
+            <circle cx="56" cy="40" r="11" fill="none" stroke="#183f72" stroke-width="5.5"/>
+            <circle cx="151" cy="161" r="11" fill="none" stroke="#1e80c4" stroke-width="5.5"/>
+            <path d="M64 21 C124 2, 187 40, 187 104 C187 121, 182 135, 174 144 C166 146, 146 146, 143 139 C139 124, 138 113, 145 106 C152 101, 162 98, 168 96 C163 52, 118 22, 64 21 Z" fill="#1e80c4"/>
+            <path d="M72 34 C115 35, 148 63, 159 94 L142 102 C131 73, 104 49, 72 45 Z" fill="#183f72"/>
+            <path d="M60 62 C98 63, 127 83, 137 107 L133 116 C120 96, 95 81, 68 79 C71 114, 93 151, 140 160 L141 166 C94 168, 63 142, 51 106 L65 98 C65 84, 63 72, 60 62 Z" fill="#1e80c4"/>
+            <path d="M43 58 C53 58, 56 66, 58 80 C60 91, 51 99, 32 108 C39 152, 82 183, 142 175 C112 194, 62 192, 32 158 C8 130, 7 87, 21 62 C28 59, 36 58, 43 58 Z" fill="#183f72"/>
+          </svg>
+          <div class="retelem-wordmark">RETELEM</div>
+        </div>
+      </div>
+
+      <!-- METADATA ROW (PREFIX QC-INF-Glob- N°) -->
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <label class="meta-label" for="reportNumSuffix">
+            <span>Rapport</span>
+            <button type="button" class="mini-icon-btn no-print" onclick="applyAutoIncrementNumber()" title="Recalculer le numéro suivant">↻ Auto N°</button>
+          </label>
+          <div class="prefix-input-group">
+            <span class="prefix-tag">QC-INF-Glob- N°</span>
+            <input type="text" id="reportNumSuffix" placeholder="Ex: 001" required />
+          </div>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Contractant / Localisation</span>
+          <div class="meta-static">RETELEM - HASSI RMEL</div>
+        </div>
+        <div class="meta-cell">
+          <label class="meta-label" for="reportDate">Date</label>
+          <input type="date" id="reportDate" required />
+        </div>
+      </div>
+
+      <!-- NETWORK SHARE NOTICE FROM PDF -->
+      <div class="ref-notice-bar">
+        Pour plus de détails, merci de consulter les modèles des fiches d'inspection disponibles sur le partage réseau « HRMDP-Projects ».
+      </div>
+
+      <!-- INFORMATION GÉNÉRALE SECTION -->
+      <div class="section-banner">
+        <span>Information Générale</span>
+        <div class="section-banner-actions no-print">
+          <button type="button" class="btn btn-light btn-xs" onclick="openMetricModal('add')">+ Ajouter un article</button>
+        </div>
+      </div>
+
+      <div class="info-grid" id="dynamicInfoGrid">
+        <!-- Rendered dynamically from GLOBAL_REPORT_CONFIG -->
+      </div>
+
+      <!-- CHECKLIST SECTION -->
+      <div class="section-banner">
+        <span>Descriptions des vérifications</span>
+        <div class="section-banner-actions no-print">
+          <button type="button" class="btn btn-light btn-xs" onclick="openChecklistItemModal('add')">+ Ajouter une ligne</button>
+        </div>
+      </div>
+
+      <div class="checklist-toolbar no-print">
+        <div class="legend-pills">
+          <span class="legend-pill"><span class="dot" style="background:var(--success)"></span> P = Positive</span>
+          <span class="legend-pill"><span class="dot" style="background:var(--danger)"></span> N = Négative</span>
+          <span class="legend-pill"><span class="dot" style="background:var(--na)"></span> NA = Non applicable</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="markAllPositive()">
+          ✅ Tout marquer Positive (P)
+        </button>
+      </div>
+
+      <div class="checklist-list" id="checklistContainer"></div>
+
+      <!-- REMARKS & INSPECTION RESULT -->
+      <div class="remarks-section">
+        <div class="remarks-box">
+          <label for="remarks" style="font-size:12.5px; font-weight:700; color:var(--primary-dark); display:block; margin-bottom:4px;">
+            Remarques :
+          </label>
+          <textarea id="remarks" rows="3" placeholder="Saisir vos remarques, réserves ou détails techniques..."></textarea>
+        </div>
+
+        <div class="legend-footer-line">
+          Légende : Vérification effectuée &nbsp;&nbsp; <strong>P</strong> = Positive &nbsp;&nbsp; <strong>N</strong> = Négative &nbsp;&nbsp; <strong>NA</strong> = Non applicable
+        </div>
+
+        <div class="result-bar">
+          <span class="result-title">Résultat de l'inspection :</span>
+          <div class="result-options">
+            <div class="result-choice" id="choicePositive" onclick="setInspectionResult('Positive')">
+              <span id="iconPositive">☐</span> Positive
+            </div>
+            <div class="result-choice" id="choiceNegative" onclick="setInspectionResult('Négative')">
+              <span id="iconNegative">☐</span> Négative
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIGNATURES SECTION -->
+      <div class="section-banner">
+        <span>INSPECTEURS</span>
+        <span class="section-banner-sub no-print">Signez directement sur l'écran</span>
+      </div>
+
+      <div class="signatures-grid">
+        <!-- CONTRACTANT (RETELEM) -->
+        <div class="sig-col">
+          <div class="sig-header">CONTRACTANT (RETELEM)</div>
+          <div class="sig-meta-row">
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Nom :</label>
+              <input type="text" id="contractorName" placeholder="Nom de l'inspecteur RETELEM" />
+            </div>
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date :</label>
+              <input type="date" id="contractorDate" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Signature :</label>
+            <div class="sig-pad-wrapper">
+              <canvas id="sigContractor"></canvas>
+              <div class="sig-placeholder" id="phContractor">Dessinez votre signature ici</div>
+            </div>
+            <div class="sig-tools">
+              <span>Signature tactile / souris</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearSignature('contractor')">Effacer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIENT (SONATRACH) -->
+        <div class="sig-col">
+          <div class="sig-header1">CLIENT (SONATRACH)</div>
+          <div class="sig-meta-row">
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Nom :</label>
+              <input type="text" id="clientName" placeholder="Nom du représentant Sonatrach" />
+            </div>
+            <div>
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Date :</label>
+              <input type="date" id="clientDate" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11.5px; font-weight:700; color:var(--text-muted);">Signature :</label>
+            <div class="sig-pad-wrapper">
+              <canvas id="sigClient"></canvas>
+              <div class="sig-placeholder" id="phClient">Dessinez votre signature ici</div>
+            </div>
+            <div class="sig-tools">
+              <span>Signature tactile / souris</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearSignature('client')">Effacer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2/2 FOOTER FOR PRINT -->
+      <div class="print-page-footer">
+        <span>QC-INF-Glob</span>
+        <span>2/2</span>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- STICKY BOTTOM SAVE BAR -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="status-indicator">
+        <span>💾</span>
+        <span id="saveStatusText">Prêt <span class="hide-xs">• Sauvegarde locale</span></span>
+      </div>
+      <div class="bottom-btns">
+        <button type="button" class="btn btn-outline" onclick="openDbModal()">📂 Dossiers</button>
+        <button type="button" class="btn btn-primary" onclick="saveCurrentReport()">💾 Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 1: DATABASE MANAGER
+       ================================================================= -->
+  <div class="modal-backdrop" id="dbModal" onclick="if(event.target===this) closeModal('dbModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🗄️ Base de données des rapports d'inspection globale</h2>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeModal('dbModal')">✕ Fermer</button>
+      </div>
+      <div class="modal-body">
+        <div class="db-toolbar">
+          <input type="text" id="dbSearchInput" placeholder="🔍 Rechercher (N°, Zone, Site/Bloc, Plan FO, Plan Cuivre)..." style="flex:1; min-width:200px;" oninput="renderDbList()" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportDatabase()">⬇️ Exporter JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="triggerImport()">⬆️ Importer JSON</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllDatabase()">🗑️ Tout vider</button>
+          </div>
+        </div>
+        <div id="dbSummaryInfo" style="font-size:12.5px; color:var(--text-muted); font-weight:600;"></div>
+        <div class="db-list" id="dbListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 2: MANAGE CATALOG (ZONE / SITE / BLOC / PLAN FO / PLAN CUIVRE)
+       ================================================================= -->
+  <div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this) closeModal('catalogModal')">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>📍 Gérer les listes déroulantes Autofill</h2>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeModal('catalogModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" id="tab_zones" onclick="switchCatalogTab('zones')">Zones</button>
+          <button type="button" class="tab-btn" id="tab_sitesByZone" onclick="switchCatalogTab('sitesByZone')">Site/Bloc (par Zone)</button>
+          <button type="button" class="tab-btn" id="tab_plansFO" onclick="switchCatalogTab('plansFO')">Plans FO</button>
+          <button type="button" class="tab-btn" id="tab_plansCuivre" onclick="switchCatalogTab('plansCuivre')">Plans Cuivre</button>
+        </div>
+        <div id="catalogZoneSelectorWrap" style="display:none; flex-direction:column; gap:4px; background:#f8fafc; padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+          <label for="catalogTargetZone" style="font-size:12px; font-weight:700; color:var(--primary-dark);">📍 Sélectionner la Zone associée :</label>
+          <select id="catalogTargetZone" onchange="renderCatalogModalList()"></select>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="newCatalogEntryInput" placeholder="Ajouter un nouvel élément..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addCatalogEntryFromModal();}" />
+          <button type="button" class="btn btn-primary" onclick="addCatalogEntryFromModal()">+ Ajouter</button>
+        </div>
+        <div class="catalog-list" id="catalogModalList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 3: ADD / EDIT GENERAL INFO METRIC & UNIT
+       ================================================================= -->
+  <div class="modal-backdrop" id="metricModal" onclick="if(event.target===this) closeModal('metricModal')">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="metricModalTitle">📐 Article d'Information Générale</h2>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeModal('metricModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="metricEditIndex" value="-1" />
+        <div class="form-group">
+          <label for="metricLabelInput">Désignation de l'article *</label>
+          <input type="text" id="metricLabelInput" placeholder="Ex: Longueur câble Cat6A Global" />
+        </div>
+        <div class="form-group">
+          <label for="metricUnitInput">Unité de mesure (optionnel : ML, KVA, U, m...)</label>
+          <input type="text" id="metricUnitInput" placeholder="Ex: ML ou KVA (laisser vide si sans unité)" />
+        </div>
+        <div class="form-group">
+          <label for="metricTypeInput">Type de saisie</label>
+          <select id="metricTypeInput">
+            <option value="number">Nombre / Quantité</option>
+            <option value="text">Texte libre / Référence</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('metricModal')">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="saveMetricFromModal()">Enregistrer l'article</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MODAL 4: ADD / EDIT CHECKLIST LINE
+       ================================================================= -->
+  <div class="modal-backdrop" id="checklistModal" onclick="if(event.target===this) closeModal('checklistModal')">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="checklistModalTitle">✅ Ligne de vérification</h2>
+        <button type="button" class="btn btn-light btn-sm" onclick="closeModal('checklistModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="checkEditIndex" value="-1" />
+        <div class="form-group">
+          <label for="checkCategoryInput">Catégorie / Rubrique *</label>
+          <select id="checkCategoryInput">
+            <option value="Armoire">Armoire</option>
+            <option value="Tiroir optique">Tiroir optique</option>
+            <option value="Panneau de brassage">Panneau de brassage</option>
+            <option value="Installation câblage réseau cuivre">Installation câblage réseau cuivre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="checkTextInput">Description de la vérification *</label>
+          <textarea id="checkTextInput" rows="3" placeholder="Saisir le point de contrôle à vérifier..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('checklistModal')">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="saveChecklistItemFromModal()">Enregistrer la ligne</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =================================================================
+       1. SINGLE GLOBAL INSPECTION REPORT CONFIGURATION (FROM PDF)
+       ================================================================= */
+    const REPORT_PREFIX = "QC-INF-Glob- N°";
+
+    const DEFAULT_CONFIG = {
+      metrics: [
+        { id: "nbrCablesFO", label: "Nbr des Câbles FO", type: "number", unit: "" },
+        { id: "nbrTiroirsOptique", label: "Nbr des Tiroirs Optique", type: "number", unit: "" },
+        { id: "nbrBrinsFOGlobal", label: "Nombre des brins FO Global", type: "number", unit: "" },
+        { id: "nbrTiroirOpti12B", label: "Nbr de Tiroir Opti (12B)", type: "number", unit: "" },
+        { id: "nbrTiroirOpti24B", label: "Nbr de Tiroir Opti (24B)", type: "number", unit: "" },
+        { id: "nbrTiroirOpti48B", label: "Nbr de Tiroir Opti (48B)", type: "number", unit: "" },
+        { id: "nbrSwitch48P", label: "Nbr Switch 48P", type: "number", unit: "" },
+        { id: "nbrSwitch24P", label: "Nbr Switch 24P", type: "number", unit: "" },
+        { id: "nbrSwitch04P", label: "Nbr Switch 04P", type: "number", unit: "" },
+        { id: "nbrPanneauxBrassage", label: "Nbr des Panneaux de brassage", type: "number", unit: "" },
+        { id: "typeOnduleur", label: "Type Onduleur", type: "select", unit: "KVA", options: ["1 KVA", "2KVA", "3KVA", "6KVA", "10KVA"] },
+        { id: "nbrPrisesGlobales", label: "Nombre de prises Globales", type: "number", unit: "" },
+        { id: "longueurCableCat6A", label: "Longueur câble Cat6A Global", type: "number", unit: "ML" },
+        { id: "longueurGoulotte32", label: "Longueur goulotte dimension 32x16mm", type: "number", unit: "ML" },
+        { id: "longueurGoulotte105", label: "Longueur goulotte dimension 105x50mm", type: "number", unit: "ML" },
+        { id: "longueurChemin50", label: "Longueur chemin de câble dimension 50x50mm", type: "number", unit: "ML" },
+        { id: "longueurChemin250", label: "Longueur Chemin de câble dimension 250x50mm", type: "number", unit: "ML" },
+        { id: "longueurCableElec", label: "Longueur de câble électrique", type: "elec_triple", unit: "" },
+        { id: "typeDisjoncteur", label: "Type de disjoncteur", type: "disj_triple", unit: "" }
+      ],
+      checklist: [
+        // Armoire (1 - 13)
+        { category: "Armoire", text: "Vérifiez que l'installation est complète selon le plan d'installation." },
+        { category: "Armoire", text: "Vérification de la fixation et stabilité de l'armoire avec équipements (Switches, Câbles, Tiroir optique, Accessoires d'organisation...etc)" },
+        { category: "Armoire", text: "Vérifiez l'étiquetage d'armoire et Switches" },
+        { category: "Armoire", text: "Vérifiez l'étiquetage des tiroirs optique et câbles FO" },
+        { category: "Armoire", text: "Vérifiez l'étiquetage des jarretières optique LC-LC" },
+        { category: "Armoire", text: "Vérifiez l'étiquetage des panneaux de brassage et prises réseau" },
+        { category: "Armoire", text: "Toit avec système de ventilation à déclanchement par thermostat pour les armoires type A, B, C." },
+        { category: "Armoire", text: "Autant de bandeau 1U intercalaire guide cordons que les tiroirs optiques et de balais passe câble que les bandeaux de brassage prises RJ45 et les switches." },
+        { category: "Armoire", text: "Pour les armoires type A, B, C: Un guide de câble vertical (zéro U) sur chaque montant (avant et arrière)." },
+        { category: "Armoire", text: "Pour les armoires Type A, B, C: Deux Bandeau de 08 prises de courant 2P+T câblé, raccordé sur réseau électrique ondulé & non ondulé de puissance minimale 16A en bas de l'armoire" },
+        { category: "Armoire", text: "Pour les armoires Type A: Un bandeau PDU de 12 prises C13 minimum et deux prises C19, monté en rack, zéro U de puissance minimale 32A et raccordé sur onduleur." },
+        { category: "Armoire", text: "Pour les armoires équipés d'un switch d'agrégation: Chaque armoire doit être équipée d'une barrette de terre informatique connecté à la terre informatique/Telecom du local technique par un câble de terre isolé vert/jaune de section 25mm2." },
+        { category: "Armoire", text: "Bandeau PDU de 12 prises C13 minimum et deux prises C19, monté en rack, zéro U de puissance minimale 32A et raccordé sur onduleur.\nA installé dans les armoires des switches cœurs et SDN management layer.\nCes bandeaux PDU doivent être dotés d'un module de surveillance d'environnement" },
+        // Tiroir optique (14 - 18)
+        { category: "Tiroir optique", text: "Au niveau de chaque tête de câble (tiroir optique) et de boite de jonction, une love de chaque extrémité de câble, sera laissée en attente pour éventuelle maintenance" },
+        { category: "Tiroir optique", text: "Équipé d'obturateurs pour les emplacements non équipés" },
+        { category: "Tiroir optique", text: "Toutes les entrées de câbles non utilisé obturer" },
+        { category: "Tiroir optique", text: "Toutes les traversées de cloison (pour fixation de coupleurs) doivent être obturer de bouchons plastiques amovibles" },
+        { category: "Tiroir optique", text: "Résultat de test d'atténuation en utilisant une source laser et power mètre.", extraInputId: "pertePuissance", extraLabel: "Perte de puissance acceptable (calculé) :" },
+        // Panneau de brassage (19) -> starts page 2/2
+        { category: "Panneau de brassage", text: "Résultat de test de certification du câblages et prises réseau (Prise N°, Longueur du câble, Résultat)" },
+        // Installation câblage réseau cuivre (20 - 24)
+        { category: "Installation câblage réseau cuivre", text: "Fixations du chemin des câbles et goulottes (supports, étriers, tiges filetées, etc.)" },
+        { category: "Installation câblage réseau cuivre", text: "Vérifier les accessoires des goulottes: embout d'extrémité, angles intérieurs, extérieures." },
+        { category: "Installation câblage réseau cuivre", text: "Fixation et organisation des câbles au chemin de câble par des colliers." },
+        { category: "Installation câblage réseau cuivre", text: "Fixations des prises réseaux et noyaux." },
+        { category: "Installation câblage réseau cuivre", text: "Nettoyage du site après la fin d'exécution des travaux" }
+      ]
+    };
+
+    const DEFAULT_CATALOG = {
+      zones: [
+        "Complexe Administratif",
+        "Extension Complexe Administratif",
+        "MPP3-SCN",
+        "MPP2-SCS",
+        "MPP4-DIR MN",
+        "ATC - Appro",
+        "100Brx - Formation",
+        "Base Vie 20 Aout",
+        "Base Vie 24 Fév"
+      ],
+      sitesByZone: {
+        "Complexe Administratif": [
+          "CADM_Bloc01",
+          "CADM_Bloc02",
+          "CADM_Bloc03",
+          "CADM_Bloc04",
+          "CADM_Bloc05-CCR",
+          "CADM_Bloc06-MMS",
+          "CADM_Bloc07",
+          "CADM_Bloc08",
+          "CADM_PG02",
+          "CADM_PG01",
+          "FIR_ADM",
+          "FIR_PG",
+          "FIR_REC",
+          "CFP_DC",
+          "HEZ_PBX",
+          "Aeroport_Aérogare",
+          "STEP_STEP",
+          "SDepot_PG",
+          "SDepot_SC"
+        ],
+        "Extension Complexe Administratif": [
+          "ExtCADM_DirEP",
+          "ExtCADM_DirEP-1er",
+          "ExtCADM_DirHSE",
+          "ExtCADM_DirHSE-1er",
+          "ExtCADM_DirREG",
+          "ExtCADM_DirMN",
+          "ExtCADM_DirMN-1er",
+          "ExtCADM_DirTECH",
+          "ExtCADM_DirTECH-1er",
+          "ExtCADM_DirLOG",
+          "ExtCADM_DirLOG-1er",
+          "ExtCADM_DirEXP",
+          "ExtCADM_DirEXP-1er",
+          "ExtCADM_DivFIN",
+          "ExtCADM_DivFIN-1er",
+          "ExtCADM_DivMOG",
+          "ExtCADM_DivMOG-1er",
+          "ExtCADM_COP",
+          "ExtCADM_DivJUR"
+        ],
+        "MPP3-SCN": [
+          "MPP3-SC",
+          "MPP3-SE",
+          "MPP3-MN",
+          "SBN-LER",
+          "SBN-PG",
+          "SBN-OPR",
+          "MPP3-PG1",
+          "MPP3-PG2",
+          "SCN_SC",
+          "SCN_HSE",
+          "SCN_MN",
+          "SCN_Ext-SC",
+          "SCN_PG"
+        ],
+        "MPP2-SCS": [
+          "MPP2-SC",
+          "MPP2-MN",
+          "MPP2-SE",
+          "SBS-LER",
+          "SBS-PG",
+          "SBS-OPR",
+          "MPP2-PG1",
+          "MPP2-PG2",
+          "SCS-SC",
+          "SCS-MN",
+          "SCS-SE",
+          "SCS-PG",
+          "HrSUD-SC",
+          "HrSUD-MN",
+          "HrSUD-SE",
+          "HrSUD-CTH",
+          "HrSUD-DSH",
+          "HrSUD-PG",
+          "DjBISSA-SC",
+          "DjBISSA-SE",
+          "DjBISSA-PG"
+        ],
+        "MPP4-DIR MN": [
+          "MPP4-SC",
+          "SBC3-SC",
+          "SBC3-MN",
+          "SBC3-SE",
+          "SBC3-PG",
+          "SBC3-LER1",
+          "SBC3-LER2",
+          "MPP1-SC",
+          "SBC-SC",
+          "PhaseB-SC",
+          "PhaseB-ext-SC",
+          "CSTF-SC",
+          "P-Blinde",
+          "CSTF-EXT-SC",
+          "CSTF-PG",
+          "CLE-SE",
+          "MPP0-SC",
+          "MPP0-OLD-SC",
+          "MPP0-LABO",
+          "MPP0-AT-MN",
+          "MPP0-SE",
+          "DIR-MN",
+          "MPP0-PG01",
+          "MPP0-PG02",
+          "SRGA-SC",
+          "SRGA-MN",
+          "SRGA-SE",
+          "SRGA-2",
+          "SRGA-PG",
+          "CTH1-SC",
+          "CTH2-SC",
+          "CTH2-PG",
+          "CTH3-SC",
+          "CTH3-PG",
+          "CTH3-DSH",
+          "CTH4-SC",
+          "CTH4-DSH",
+          "CTH4-PG"
+        ],
+        "ATC - Appro": [
+          "ATC-S-MAQTT",
+          "ATC-DEP-TRNS01",
+          "ATC-LOG-ELC",
+          "ATC-AT-LOG",
+          "ATC-CORROS",
+          "ATC-EP",
+          "ATC-MN-CHAUD",
+          "ATC-AT-MEC-AUTO",
+          "ATC-METHODE",
+          "ATC-LOG-TRANS-LOURD",
+          "ATC-DEP-TRNS02",
+          "ATC-LOG-STAS01",
+          "ATC-LOG-STAS02",
+          "PN-EP",
+          "PN-EP-WKO",
+          "PN-EP-AT01",
+          "PN-EP-AT02",
+          "PN-EP-LAB",
+          "PN-AT-DOUB",
+          "PN-APR",
+          "PN-PG01",
+          "PN-PG02",
+          "ATC-NewDivApr01",
+          "ATC-NewDivApr02",
+          "ATC-NewDivApr03",
+          "ATC-OldDivApr",
+          "ATC-APR-MGZ",
+          "ATC-APR-ACHA",
+          "ATC-CMS",
+          "ATC-MN-ELC",
+          "ATC-MN-MPP4-CSTF",
+          "ATC-MN-MPP1-COMP",
+          "ATC-MN-BOOST",
+          "ATC-MN-SPEEDTRONIC",
+          "ATC-MN-ThermoV",
+          "MPP4-PG",
+          "ATC-APR-REC-MTR",
+          "ATC-OLD-CMS",
+          "ATC-LOG-MEC",
+          "ATC-BRX-BOOST-PH2",
+          "ATC-BRX-CONST",
+          "ATC-MAG-FOURNITURES",
+          "ATC-APR-MGZ-ANX",
+          "ATC-NEW-PG",
+          "ATC-PG-Superv",
+          "ATC-OLD-PG"
+        ],
+        "100Brx - Formation": [
+          "CF-PEDAG",
+          "CF-LABOS",
+          "CF-ADM",
+          "CF-REC",
+          "CF-PG",
+          "LOG-CH-EAU",
+          "100BRX-EP",
+          "100BRX-EP-GEO",
+          "100BRX-EP-LOG",
+          "100BRX-EP-SEC",
+          "100BRX-EP-TECH",
+          "100BRX-LOG-GC",
+          "PARK-TUBE-APR",
+          "100BRX-PG"
+        ],
+        "Base Vie 20 Aout": [
+          "BV20A-PABX",
+          "BV20A-SL",
+          "BV20A-REST",
+          "BV20A-REC-CMS",
+          "BV20A-Economat",
+          "BV20A-PG1",
+          "BV20A-PG2",
+          "BV20A-PG3",
+          "BV20A-PG4"
+        ],
+        "Base Vie 24 Fév": [
+          "BV24F-PABX",
+          "BV24F-SL",
+          "BV24F-PG1",
+          "BV24F-REC",
+          "BV24F-CMS",
+          "BV24F-New-REST1",
+          "BV24F-New-REST2",
+          "BV24F-Old-REST",
+          "BV24F-VILLA-VIP",
+          "BV24F-Economat",
+          "BV24F-SYNDIC",
+          "BV24F-PG2",
+          "BV24F-PG3",
+          "BV24F-COOPERATIVE",
+          "BV24F-BVF-PG"
+        ]
+      },
+      plansFO: [
+        "Plan synoptique de 100Brx - Formation_FO",
+        "Plan synoptique de ATC-APPRO_FO",
+        "Plan synoptique de Backbone FO HRM_FO",
+        "Plan synoptique de BV20A_FO",
+        "Plan synoptique de BV24F_FO",
+        "Plan synoptique de CADM_FO"
+        
+      ],
+      plansCuivre: [
+        "100BRX-FORMATION PARK-TUBE-APR 01 ",
+        "100BRX-FORMATION PARK-TUBE-APR 02 ",
+        "100brx-formation_cf-labos-cu ",
+        "100brx-formation_cf-pedag-cu ",
+        "100brx-formation_cf-rec-cu ",
+        "approbation locaux techniques de telesurveillance ",
+        "ATC-APPRO-ATC_APR-MGZ-ANX-CU ",
+        "ATC-APPRO-ATC_APR-MGZ-CU ",
+        "ATC-APPRO-ATC_APR-REC-MTR-CU ",
+        "ATC-APPRO-ATC_BRX-BOOST-PH2_CU ",
+        "ATC-APPRO_ATC-AT-LOG_CU ",
+        "ATC-APPRO_ATC-CORROS_CU ",
+        "ATC-APPRO_ATC-DEP-TRNS_02_CU ",
+        "ATC-APPRO_ATC-ELC_CU ",
+        "ATC-APPRO_ATC-ELEC-LOG_CU ",
+        "ATC-APPRO_ATC-LOG-MEC_CU ",
+        "ATC-APPRO_ATC-LOG-STAS_01_CU ",
+        "ATC-APPRO_ATC-METHODE_CU ",
+        "ATC-APPRO_ATC-MN-MPP1-COMP_CU ",
+        "ATC-APPRO_ATC-MN-MPP4-CSTF_CU ",
+        "ATC-APPRO_ATC-SRV_COMP-CU ",
+        "ATC-APPRO_MEC_AUTO_CU ",
+        "ATC-APPRO_MPP4-PG_CU ",
+        "BV20-REC-CMS_ARM ",
+        "BV20A-PG01_CU ",
+        "BV24F CMS_CU ",
+        "BV24F EXT-CMS_CU ",
+        "BV24F-BV24F_PG01_CU ",
+        "BV24F-BV24F_PG03-CU ",
+        "BV24F-BVC24F_PG02-CU ",
+        "BV24F-BVF24F_PG-CU ",
+        "BV24F-REC_CU ",
+        "BV24F-SL_CU ",
+        "CADM BLOC1_CU markup ",
+        "CADM BLOC1_CU ",
+        "CADM BLOC2_CU ",
+        "CADM BLOC3_CU ",
+        "CADM BLOC4_CU ",
+        "CADM BLOC5_CU ",
+        "CADM BLOC6_CU ",
+        "CADM BLOC7_CU ",
+        "CADM BLOC8_CU ",
+        "CADM PG_ancien_CU ",
+        "CADM-AEROPORT_CU ",
+        "CADM_BLOC6_CU ",
+        "CADM_FIR-REC_CU ",
+        "MMS-CCR BV20-REC-CMS_CU ",
+        "MMS-CCR_FIR_CU ",
+        "MMS-CCR_PG Nouveau_CU ",
+        "MPP2-SCS_HRSUD_MN_CU ",
+        "MPP2-SCS_HRSUD_SC_CU ",
+        "MPP2-SCS_HRSUD_SE_CU ",
+        "MPP2-SCS_MPP2_MN_CU ",
+        "MPP2-SCS_mpp2_SC_CU ",
+        "MPP2-SCS_mpp2_SE_CU ",
+        "MPP3-SCN_MPP3_MN_CU ",
+        "MPP3-SCN_MPP3_SC_CU ",
+        "MPP3-SCN_MPP3_SE_CU ",
+        "MPP4 DIR MN PhaseB-SC_CU ",
+        "MPP4-BLOC MN MPP0-LABO_CU ",
+        "MPP4-BLOC MN MPP1-LABO_CU ",
+        "MPP4-DIR MN MPP0-LABO_CU ",
+        "MPP4-DIR MN-DIR-MN_CU ",
+        "MPP4-DIR MN-MPP1_SC_CU ",
+        "MPP4-DIR MN-PhaseB-EXT-SC ",
+        "MPP4-DIR MN_CSTF-RDC-SC_CU ",
+        "MPP4-DIR MN_CSTF-SC_CU ",
+        "MPP4-DIR MN_MPP04-SC_CU ",
+        "MPP4-DIR MN_SBC-SC_CU ",
+        "MPP4-DIR- MN-MPP0-AT-MN_CU ",
+        "MPP4-DIRMN_CSTF-EXT-SC_CU ",
+        "MPP4-DIRMN_CSTF-PG_CU ",
+        "MPP4-DIRMN_CSTF-SC_CU ",
+        "MPP4-DIRMN_CTH1-SC_CU ",
+        "MPP4-DIRMN_MPP0-OLD-SC_CU ",
+        "MPP4-DIRMN_MPP0-SC_CU ",
+        "MPP4-DIRMN_SRGA-2_CU ",
+        "MPP4-DIRMN_SRGA-MN_CU ",
+        "MPP4-DIRMN_SRGA-OLD-CTH1 ",
+        "MPP4-DIRMN_SRGA-PG_CU ",
+        "MPP4-DIRMN_SRGA-SC_CU ",
+        "MPP4-DIRMN_SRGA-SE_CU ",
+        "STEP_1ERE_CU_02 ",
+        "STEP_PG_CU_03 ",
+        "STEP_RDC_CU_01 "
+
+      ]
+    };
+
+    const STORAGE_KEY = "sonatrach_retelem_global_inspections_v1";
+    const CATALOG_KEY = "sonatrach_retelem_global_catalog_v2";
+    const CONFIG_KEY = "sonatrach_retelem_global_config_v1";
+
+    let REPORT_CONFIG = {};
+    let currentReportId = null;
+    let checkStates = {};
+    let inspectionResult = "";
+    let activeCatalogTab = "zones";
+
+    /* =================================================================
+       2. INITIALIZATION
+       ================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadConfigFromStorage();
+      initSignaturePad("sigContractor", "phContractor");
+      initSignaturePad("sigClient", "phClient");
+      renderInfoGrid();
+      renderChecklist();
+      newReport(true);
+      updateDbBadge();
+    });
+
+    function loadConfigFromStorage() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY));
+        if (saved && Array.isArray(saved.metrics) && Array.isArray(saved.checklist)) {
+          REPORT_CONFIG = saved;
+          // Ensure typeDisjoncteur exists if loading older saved config
+          if (!REPORT_CONFIG.metrics.some(m => m.id === "typeDisjoncteur" || m.type === "disj_triple")) {
+            REPORT_CONFIG.metrics.push({ id: "typeDisjoncteur", label: "Type de disjoncteur", type: "disj_triple", unit: "" });
+            saveConfigToStorage();
+          }
+        } else {
+          REPORT_CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          saveConfigToStorage();
+        }
+      } catch (e) {
+        REPORT_CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      }
+    }
+
+    function saveConfigToStorage() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(REPORT_CONFIG));
+    }
+
+    /* =================================================================
+       3. AUTO-INCREMENT NUMBER BASED ON SAVED GLOBAL REPORTS
+       ================================================================= */
+    function computeNextReportSuffix() {
+      const db = getDatabase();
+      if (db.length === 0) return "001";
+
+      let maxNum = 0;
+      db.forEach(r => {
+        let suffix = r.reportNumSuffix || "";
+        if (!suffix && r.reportNumber && r.reportNumber.startsWith(REPORT_PREFIX)) {
+          suffix = r.reportNumber.slice(REPORT_PREFIX.length);
+        }
+        const match = String(suffix).match(/(\d+)/);
+        if (match) {
+          const val = parseInt(match[1], 10);
+          if (!isNaN(val) && val > maxNum) maxNum = val;
+        }
+      });
+
+      const nextVal = Math.max(maxNum + 1, db.length + 1);
+      return String(nextVal).padStart(3, "0");
+    }
+
+    function applyAutoIncrementNumber() {
+      const nextSuffix = computeNextReportSuffix();
+      document.getElementById("reportNumSuffix").value = nextSuffix;
+      showToast(`🔢 Numéro auto-incrémenté : ${REPORT_PREFIX}${nextSuffix}`);
+    }
+
+    /* =================================================================
+       4. CATALOG (ZONE -> SITE/BLOC PAR ZONE / PLAN FO / PLAN CUIVRE)
+       ================================================================= */
+    function getCatalog() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CATALOG_KEY));
+        if (saved && typeof saved === "object") {
+          const zones = Array.isArray(saved.zones) ? saved.zones : [...DEFAULT_CATALOG.zones];
+          const sitesByZone = (saved.sitesByZone && typeof saved.sitesByZone === "object" && !Array.isArray(saved.sitesByZone))
+            ? saved.sitesByZone
+            : JSON.parse(JSON.stringify(DEFAULT_CATALOG.sitesByZone));
+          return {
+            zones,
+            sitesByZone,
+            plansFO: Array.isArray(saved.plansFO) ? saved.plansFO : [...DEFAULT_CATALOG.plansFO],
+            plansCuivre: Array.isArray(saved.plansCuivre) ? saved.plansCuivre : [...DEFAULT_CATALOG.plansCuivre]
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+    }
+
+    function saveCatalog(cat) {
+      localStorage.setItem(CATALOG_KEY, JSON.stringify(cat));
+    }
+
+    function findMatchingZoneKey(cat, zoneName) {
+      if (!zoneName) return "";
+      const target = zoneName.trim().toLowerCase();
+      const existing = Object.keys(cat.sitesByZone || {}).find(z => z.trim().toLowerCase() === target);
+      return existing || zoneName.trim();
+    }
+
+    function getSitesForZone(cat, zoneName) {
+      if (!zoneName || !zoneName.trim()) {
+        const all = new Set();
+        Object.values(cat.sitesByZone || {}).forEach(arr => {
+          if (Array.isArray(arr)) arr.forEach(s => all.add(s));
+        });
+        return Array.from(all);
+      }
+      const key = findMatchingZoneKey(cat, zoneName);
+      return Array.isArray(cat.sitesByZone[key]) ? cat.sitesByZone[key] : [];
+    }
+
+    function autoLearnCatalogValues(zone, siteBloc, planFO, planCuivre) {
+      const cat = getCatalog();
+      let changed = false;
+      const cleanZone = (zone || "").trim();
+      const cleanSite = (siteBloc || "").trim();
+
+      if (cleanZone) {
+        const existingZone = cat.zones.find(z => z.toLowerCase() === cleanZone.toLowerCase());
+        if (!existingZone) {
+          cat.zones.unshift(cleanZone);
+          changed = true;
+        }
+        const zoneKey = existingZone || findMatchingZoneKey(cat, cleanZone);
+        if (!Array.isArray(cat.sitesByZone[zoneKey])) {
+          cat.sitesByZone[zoneKey] = [];
+          changed = true;
+        }
+        if (cleanSite && !cat.sitesByZone[zoneKey].some(s => s.toLowerCase() === cleanSite.toLowerCase())) {
+          cat.sitesByZone[zoneKey].unshift(cleanSite);
+          changed = true;
+        }
+      } else if (cleanSite) {
+        if (!Array.isArray(cat.sitesByZone["Autres"])) {
+          cat.sitesByZone["Autres"] = [];
+        }
+        if (!cat.sitesByZone["Autres"].some(s => s.toLowerCase() === cleanSite.toLowerCase())) {
+          cat.sitesByZone["Autres"].unshift(cleanSite);
+          changed = true;
+        }
+      }
+
+      if (planFO && !cat.plansFO.includes(planFO)) { cat.plansFO.unshift(planFO); changed = true; }
+      if (planCuivre && !cat.plansCuivre.includes(planCuivre)) { cat.plansCuivre.unshift(planCuivre); changed = true; }
+      if (changed) saveCatalog(cat);
+    }
+
+    function openCatalogModal(tabKey = "zones") {
+      activeCatalogTab = tabKey;
+      switchCatalogTab(tabKey);
+      document.getElementById("catalogModal").classList.add("open");
+    }
+
+    function populateCatalogZoneDropdown(preferredZone = "") {
+      const cat = getCatalog();
+      const sel = document.getElementById("catalogTargetZone");
+      if (!sel) return;
+      const allZones = Array.from(new Set([...(cat.zones || []), ...Object.keys(cat.sitesByZone || {})]));
+      sel.innerHTML = allZones.map(z => `<option value="${escapeHtml(z)}">${escapeHtml(z)}</option>`).join("");
+      if (preferredZone && allZones.includes(preferredZone)) {
+        sel.value = preferredZone;
+      } else {
+        const formZone = (document.getElementById("zone")?.value || "").trim();
+        const matched = allZones.find(z => z.toLowerCase() === formZone.toLowerCase());
+        if (matched) sel.value = matched;
+      }
+    }
+
+    function switchCatalogTab(tabKey) {
+      activeCatalogTab = tabKey;
+      ["zones", "sitesByZone", "plansFO", "plansCuivre"].forEach(k => {
+        const btn = document.getElementById("tab_" + k);
+        if (btn) btn.classList.toggle("active", k === tabKey);
+      });
+      const zoneWrap = document.getElementById("catalogZoneSelectorWrap");
+      if (tabKey === "sitesByZone") {
+        zoneWrap.style.display = "flex";
+        populateCatalogZoneDropdown();
+        document.getElementById("newCatalogEntryInput").placeholder = "Ajouter un Site/Bloc pour cette zone...";
+      } else {
+        zoneWrap.style.display = "none";
+        document.getElementById("newCatalogEntryInput").placeholder = "Ajouter un nouvel élément...";
+      }
+      renderCatalogModalList();
+    }
+
+    function renderCatalogModalList() {
+      const cat = getCatalog();
+      const listEl = document.getElementById("catalogModalList");
+
+      if (activeCatalogTab === "sitesByZone") {
+        const targetZone = document.getElementById("catalogTargetZone")?.value || "";
+        const items = targetZone ? (cat.sitesByZone[targetZone] || []) : [];
+        if (!targetZone) {
+          listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:16px;">Veuillez d'abord créer une Zone dans l'onglet "Zones".</div>`;
+          return;
+        }
+        if (items.length === 0) {
+          listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:16px;">Aucun Site/Bloc défini pour <strong>${escapeHtml(targetZone)}</strong>. Ajoutez-en un ci-dessus.</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map((val, idx) => `
+          <div class="catalog-row">
+            <span style="font-weight:600; font-size:13.5px;">${escapeHtml(val)}</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="btn btn-outline btn-xs" onclick="editSiteForZoneItem(${idx})">✏️ Modifier</button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="deleteSiteForZoneItem(${idx})">🗑️</button>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      const items = cat[activeCatalogTab] || [];
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:16px;">Liste vide. Ajoutez un élément ci-dessus.</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map((val, idx) => `
+        <div class="catalog-row">
+          <span style="font-weight:600; font-size:13.5px;">${escapeHtml(val)}</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-outline btn-xs" onclick="editCatalogItem('${activeCatalogTab}', ${idx})">✏️ Modifier</button>
+            <button type="button" class="btn btn-danger btn-xs" onclick="deleteCatalogItem('${activeCatalogTab}', ${idx})">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addCatalogEntryFromModal() {
+      const input = document.getElementById("newCatalogEntryInput");
+      const val = input.value.trim();
+      if (!val) return;
+      const cat = getCatalog();
+
+      if (activeCatalogTab === "sitesByZone") {
+        const targetZone = document.getElementById("catalogTargetZone")?.value || "";
+        if (!targetZone) {
+          showToast("⚠️ Sélectionnez d'abord une Zone");
+          return;
+        }
+        if (!Array.isArray(cat.sitesByZone[targetZone])) {
+          cat.sitesByZone[targetZone] = [];
+        }
+        if (!cat.sitesByZone[targetZone].includes(val)) {
+          cat.sitesByZone[targetZone].unshift(val);
+          saveCatalog(cat);
+        }
+        input.value = "";
+        renderCatalogModalList();
+        showToast(`✅ "${val}" ajouté à ${targetZone}`);
+        return;
+      }
+
+      if (!cat[activeCatalogTab].includes(val)) {
+        cat[activeCatalogTab].unshift(val);
+        if (activeCatalogTab === "zones" && !cat.sitesByZone[val]) {
+          cat.sitesByZone[val] = [];
+        }
+        saveCatalog(cat);
+      }
+      input.value = "";
+      renderCatalogModalList();
+      showToast(`✅ "${val}" ajouté à la liste`);
+    }
+
+    function editSiteForZoneItem(index, explicitZone = null) {
+      const cat = getCatalog();
+      const targetZone = explicitZone || document.getElementById("catalogTargetZone")?.value || "";
+      if (!targetZone || !Array.isArray(cat.sitesByZone[targetZone])) return;
+      const oldVal = cat.sitesByZone[targetZone][index];
+      const newVal = prompt(`Modifier le Site/Bloc (${targetZone}) :`, oldVal);
+      if (newVal === null) return;
+      const trimmed = newVal.trim();
+      if (!trimmed) return;
+      cat.sitesByZone[targetZone][index] = trimmed;
+      saveCatalog(cat);
+      renderCatalogModalList();
+      closeAllCombos();
+      showToast("✅ Site/Bloc modifié");
+    }
+
+    function deleteSiteForZoneItem(index, explicitZone = null) {
+      const cat = getCatalog();
+      const targetZone = explicitZone || document.getElementById("catalogTargetZone")?.value || "";
+      if (!targetZone || !Array.isArray(cat.sitesByZone[targetZone])) return;
+      const removed = cat.sitesByZone[targetZone][index];
+      if (!confirm(`Supprimer "${removed}" de la zone ${targetZone} ?`)) return;
+      cat.sitesByZone[targetZone].splice(index, 1);
+      saveCatalog(cat);
+      renderCatalogModalList();
+      closeAllCombos();
+      showToast("🗑️ Site/Bloc supprimé");
+    }
+
+    function editCatalogItem(catalogKey, index) {
+      const cat = getCatalog();
+      const oldVal = cat[catalogKey][index];
+      const newVal = prompt("Modifier l'élément :", oldVal);
+      if (newVal === null) return;
+      const trimmed = newVal.trim();
+      if (!trimmed) return;
+      cat[catalogKey][index] = trimmed;
+      if (catalogKey === "zones" && oldVal !== trimmed && cat.sitesByZone[oldVal]) {
+        cat.sitesByZone[trimmed] = cat.sitesByZone[oldVal];
+        delete cat.sitesByZone[oldVal];
+      }
+      saveCatalog(cat);
+      renderCatalogModalList();
+      closeAllCombos();
+      showToast("✅ Élément modifié");
+    }
+
+    function deleteCatalogItem(catalogKey, index) {
+      const cat = getCatalog();
+      const removed = cat[catalogKey][index];
+      if (!confirm(`Supprimer "${removed}" de la liste déroulante ?`)) return;
+      cat[catalogKey].splice(index, 1);
+      saveCatalog(cat);
+      renderCatalogModalList();
+      closeAllCombos();
+      showToast("🗑️ Élément supprimé");
+    }
+
+    /* =================================================================
+       5. INFORMATION GÉNÉRALE GRID + METRICS CRUD
+       ================================================================= */
+    const SUBFIELD_IDS = [
+      "elec_3x2_5",
+      "elec_3x6",
+      "elec_terre",
+      "elec_4x10",
+      "disj_16A",
+      "disj_32A",
+      "disj_63A"
+    ];
+
+    function renderInfoGrid(preserveValues = false) {
+      const savedVals = {};
+      if (preserveValues) {
+        ["zone", "site", "planFO", "planCuivre", "modelArmoire", ...SUBFIELD_IDS].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) savedVals[id] = el.value;
+        });
+        REPORT_CONFIG.metrics.forEach(m => {
+          const el = document.getElementById("metric_" + m.id);
+          if (el) savedVals["metric_" + m.id] = el.value;
+        });
+      }
+
+      const grid = document.getElementById("dynamicInfoGrid");
+      grid.innerHTML = "";
+
+      // Top fields: Zone, Site/Bloc (filtered by Zone), Plan FO, Plan Cuivre, Model/Type Armoire
+      const comboFields = [
+        { id: "zone", label: "Zone", catalogKey: "zones", placeholder: "Choisir ou saisir Zone..." },
+        { id: "site", label: "Site/Bloc", catalogKey: "sitesByZone", placeholder: "Choisir ou saisir Site/Bloc..." },
+        { id: "planFO", label: "Plan FO", catalogKey: "plansFO", placeholder: "Choisir ou saisir Plan FO..." },
+        { id: "planCuivre", label: "Plan Cuivre", catalogKey: "plansCuivre", placeholder: "Choisir ou saisir Plan Cuivre..." }
+      ];
+
+      comboFields.forEach(f => {
+        const cell = document.createElement("div");
+        cell.className = "info-cell";
+        cell.innerHTML = `
+          <div class="info-cell-header">
+            <label for="${f.id}">${f.label}</label>
+            <div class="cell-mini-actions no-print">
+              <button type="button" class="mini-icon-btn" onclick="openCatalogModal('${f.catalogKey}')" title="Gérer la liste ${f.label}">⚙️</button>
+            </div>
+          </div>
+          <div class="combo-wrap">
+            <input type="text" id="${f.id}" autocomplete="off" placeholder="${f.placeholder}"
+              onfocus="openCombo('${f.id}', '${f.catalogKey}')"
+              oninput="handleComboInput('${f.id}', '${f.catalogKey}')" />
+            <button type="button" class="combo-toggle" tabindex="-1" onclick="toggleCombo('${f.id}', '${f.catalogKey}')" title="Afficher la liste">▼</button>
+            <div class="combo-dropdown" id="dd_${f.id}"></div>
+          </div>
+        `;
+        grid.appendChild(cell);
+      });
+
+      // Model/Type Armoire (Dropdown: A(42U), B(32U), C(26U), D(7U))
+      const armoireCell = document.createElement("div");
+      armoireCell.className = "info-cell";
+      armoireCell.innerHTML = `
+        <div class="info-cell-header">
+          <label for="modelArmoire">Model/Type Armoire</label>
+        </div>
+        <select id="modelArmoire">
+          <option value="">-- Sélectionner --</option>
+          <option value="A(42U)">A(42U)</option>
+          <option value="B(32U)">B(32U)</option>
+          <option value="C(26U)">C(26U)</option>
+          <option value="D(7U)">D(7U)</option>
+        </select>
+      `;
+      grid.appendChild(armoireCell);
+
+      // Remaining metrics from PDF + Type de disjoncteur
+      REPORT_CONFIG.metrics.forEach((m, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "info-cell";
+
+        if (m.type === "elec_triple") {
+          cell.innerHTML = `
+            <div class="info-cell-header">
+              <label>${escapeHtml(m.label)}</label>
+            </div>
+            <div class="elec-subgrid">
+              <div class="elec-item">
+                <span>3x2,5</span>
+                <input type="number" step="0.1" min="0" id="elec_3x2_5" placeholder="0" />
+              </div>
+              <div class="elec-item">
+                <span>3x6</span>
+                <input type="number" step="0.1" min="0" id="elec_3x6" placeholder="0" />
+              </div>
+              <div class="elec-item">
+                <span>Terre</span>
+                <input type="number" step="0.1" min="0" id="elec_terre" placeholder="0" />
+              </div>
+              <div class="elec-item">
+                <span>4x10</span>
+                <input type="number" step="0.1" min="0" id="elec_4x10" placeholder="0" />
+              </div>
+            </div>
+          `;
+        } else if (m.type === "disj_triple") {
+          cell.innerHTML = `
+            <div class="info-cell-header">
+              <label>${escapeHtml(m.label)}</label>
+            </div>
+            <div class="elec-subgrid cols-3">
+              <div class="elec-item">
+                <span>16A</span>
+                <input type="number" step="1" min="0" id="disj_16A" placeholder="0" />
+              </div>
+              <div class="elec-item">
+                <span>32A</span>
+                <input type="number" step="1" min="0" id="disj_32A" placeholder="0" />
+              </div>
+              <div class="elec-item">
+                <span>63A</span>
+                <input type="number" step="1" min="0" id="disj_63A" placeholder="0" />
+              </div>
+            </div>
+          `;
+        } else if (m.type === "select") {
+          const optsHtml = (m.options || []).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+          const unitHtml = m.unit ? `<span class="unit-tag">${escapeHtml(m.unit)}</span>` : "";
+          cell.innerHTML = `
+            <div class="info-cell-header">
+              <label for="metric_${m.id}">${escapeHtml(m.label)}</label>
+              <div class="cell-mini-actions no-print">
+                <button type="button" class="mini-icon-btn" onclick="openMetricModal('edit', ${idx})" title="Modifier">✏️</button>
+              </div>
+            </div>
+            <div class="input-with-unit">
+              <select id="metric_${m.id}">
+                <option value="">-- Sélectionner --</option>
+                ${optsHtml}
+              </select>
+              ${unitHtml}
+            </div>
+          `;
+        } else {
+          const unitHtml = m.unit ? `<span class="unit-tag">${escapeHtml(m.unit)}</span>` : "";
+          const inputHtml = `<input type="${m.type}" id="metric_${m.id}" ${m.type === "number" ? 'step="0.01" min="0"' : ""} placeholder="${m.type === "number" ? "0" : "Saisir..."}" />`;
+          cell.innerHTML = `
+            <div class="info-cell-header">
+              <label for="metric_${m.id}">${escapeHtml(m.label)}</label>
+              <div class="cell-mini-actions no-print">
+                <button type="button" class="mini-icon-btn" onclick="openMetricModal('edit', ${idx})" title="Modifier l'article ou l'unité">✏️</button>
+                <button type="button" class="mini-icon-btn del" onclick="deleteMetricItem(${idx})" title="Supprimer cet article">✕</button>
+              </div>
+            </div>
+            ${m.unit ? `<div class="input-with-unit">${inputHtml}${unitHtml}</div>` : inputHtml}
+          `;
+        }
+        grid.appendChild(cell);
+      });
+
+      if (preserveValues) {
+        Object.entries(savedVals).forEach(([elId, val]) => {
+          const el = document.getElementById(elId);
+          if (el) el.value = val;
+        });
+      }
+    }
+
+    function openMetricModal(mode, index = -1) {
+      document.getElementById("metricEditIndex").value = mode === "edit" ? index : -1;
+
+      if (mode === "edit" && REPORT_CONFIG.metrics[index]) {
+        const m = REPORT_CONFIG.metrics[index];
+        document.getElementById("metricModalTitle").textContent = "✏️ Modifier l'article";
+        document.getElementById("metricLabelInput").value = m.label;
+        document.getElementById("metricUnitInput").value = m.unit || "";
+        document.getElementById("metricTypeInput").value = (m.type === "select" || m.type === "elec_triple" || m.type === "disj_triple") ? "text" : (m.type || "number");
+      } else {
+        document.getElementById("metricModalTitle").textContent = "📐 Ajouter un article à Information Générale";
+        document.getElementById("metricLabelInput").value = "";
+        document.getElementById("metricUnitInput").value = "ML";
+        document.getElementById("metricTypeInput").value = "number";
+      }
+      document.getElementById("metricModal").classList.add("open");
+    }
+
+    function saveMetricFromModal() {
+      const idx = parseInt(document.getElementById("metricEditIndex").value, 10);
+      const label = document.getElementById("metricLabelInput").value.trim();
+      const unit = document.getElementById("metricUnitInput").value.trim();
+      const type = document.getElementById("metricTypeInput").value;
+
+      if (!label) {
+        showToast("⚠️ Veuillez saisir la désignation de l'article");
+        return;
+      }
+
+      if (idx >= 0 && REPORT_CONFIG.metrics[idx]) {
+        REPORT_CONFIG.metrics[idx].label = label;
+        REPORT_CONFIG.metrics[idx].unit = unit;
+        if (REPORT_CONFIG.metrics[idx].type !== "select" && REPORT_CONFIG.metrics[idx].type !== "elec_triple" && REPORT_CONFIG.metrics[idx].type !== "disj_triple") {
+          REPORT_CONFIG.metrics[idx].type = type;
+        }
+        showToast("✅ Article mis à jour");
+      } else {
+        REPORT_CONFIG.metrics.push({
+          id: "m_" + Date.now(),
+          label,
+          unit,
+          type
+        });
+        showToast("✅ Article ajouté");
+      }
+
+      saveConfigToStorage();
+      renderInfoGrid(true);
+      closeModal("metricModal");
+    }
+
+    function deleteMetricItem(index) {
+      const item = REPORT_CONFIG.metrics[index];
+      if (!item) return;
+      if (!confirm(`Supprimer l'article "${item.label}" ?`)) return;
+      REPORT_CONFIG.metrics.splice(index, 1);
+      saveConfigToStorage();
+      renderInfoGrid(true);
+      showToast("🗑️ Article supprimé");
+    }
+
+    /* =================================================================
+       6. COMBOBOX DROPDOWN INTERACTIONS (ZONE -> DEPENDENT SITE/BLOC)
+       ================================================================= */
+    function handleComboInput(inputId, catalogKey) {
+      filterCombo(inputId, catalogKey);
+      if (inputId === "zone") {
+        const zoneVal = document.getElementById("zone").value.trim();
+        const siteInput = document.getElementById("site");
+        if (siteInput) {
+          siteInput.placeholder = zoneVal
+            ? `Site/Bloc de ${zoneVal}...`
+            : "Choisir ou saisir Site/Bloc...";
+        }
+      }
+    }
+
+    function openCombo(inputId, catalogKey) {
+      closeAllCombos();
+      filterCombo(inputId, catalogKey);
+      const dd = document.getElementById("dd_" + inputId);
+      if (dd) dd.classList.add("open");
+    }
+
+    function toggleCombo(inputId, catalogKey) {
+      const dd = document.getElementById("dd_" + inputId);
+      if (!dd) return;
+      const isOpen = dd.classList.contains("open");
+      closeAllCombos();
+      if (!isOpen) {
+        renderComboOptions(inputId, catalogKey, "");
+        dd.classList.add("open");
+        document.getElementById(inputId).focus();
+      }
+    }
+
+    function filterCombo(inputId, catalogKey) {
+      const input = document.getElementById(inputId);
+      const dd = document.getElementById("dd_" + inputId);
+      if (!input || !dd) return;
+      renderComboOptions(inputId, catalogKey, input.value.trim().toLowerCase());
+      dd.classList.add("open");
+    }
+
+    function renderComboOptions(inputId, catalogKey, query) {
+      const dd = document.getElementById("dd_" + inputId);
+      const cat = getCatalog();
+
+      let list = [];
+      let activeZoneKey = "";
+
+      if (catalogKey === "sitesByZone") {
+        const selectedZone = (document.getElementById("zone")?.value || "").trim();
+        activeZoneKey = findMatchingZoneKey(cat, selectedZone);
+        list = getSitesForZone(cat, selectedZone);
+      } else {
+        list = cat[catalogKey] || [];
+      }
+
+      const filtered = list
+        .map((val, origIdx) => ({ val, origIdx }))
+        .filter(obj => obj.val.toLowerCase().includes(query));
+
+      dd.innerHTML = "";
+
+      if (catalogKey === "sitesByZone") {
+        const selectedZone = (document.getElementById("zone")?.value || "").trim();
+        const headerHint = document.createElement("div");
+        headerHint.style.cssText = "padding:5px 10px; font-size:11px; font-weight:700; color:var(--primary); background:#f8fafc; border-bottom:1px solid #e2e8f0;";
+        headerHint.textContent = selectedZone
+          ? `📍 Sites/Blocs de : ${selectedZone}`
+          : "📍 Tous les Sites/Blocs (sélectionnez une Zone pour filtrer)";
+        dd.appendChild(headerHint);
+      }
+
+      if (filtered.length === 0) {
+        const typed = document.getElementById(inputId).value.trim();
+        const emptyDiv = document.createElement("div");
+        emptyDiv.className = "combo-option";
+        emptyDiv.style.cssText = "color:var(--text-muted); font-style:italic;";
+        emptyDiv.textContent = typed
+          ? `Nouvelle valeur : "${typed}" (auto-enregistrée)`
+          : "Aucun élément défini — saisissez librement";
+        dd.appendChild(emptyDiv);
+        return;
+      }
+
+      filtered.forEach(({ val, origIdx }) => {
+        const div = document.createElement("div");
+        div.className = "combo-option";
+        const canEditDirect = catalogKey !== "sitesByZone" || Boolean(activeZoneKey && Array.isArray(cat.sitesByZone[activeZoneKey]));
+        div.innerHTML = `
+          <span class="combo-option-text">${escapeHtml(val)}</span>
+          ${canEditDirect ? `
+          <span class="combo-option-tools">
+            <button type="button" class="combo-tool-btn" title="Modifier">✏️</button>
+            <button type="button" class="combo-tool-btn del" title="Supprimer">✕</button>
+          </span>` : ""}
+        `;
+        div.onmousedown = (e) => {
+          if (e.target.closest(".combo-tool-btn")) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (catalogKey === "sitesByZone") {
+              if (e.target.classList.contains("del")) {
+                deleteSiteForZoneItem(origIdx, activeZoneKey);
+              } else {
+                editSiteForZoneItem(origIdx, activeZoneKey);
+              }
+            } else {
+              if (e.target.classList.contains("del")) {
+                deleteCatalogItem(catalogKey, origIdx);
+              } else {
+                editCatalogItem(catalogKey, origIdx);
+              }
+            }
+            return;
+          }
+          e.preventDefault();
+          document.getElementById(inputId).value = val;
+          dd.classList.remove("open");
+
+          if (inputId === "zone") {
+            const siteInput = document.getElementById("site");
+            if (siteInput) {
+              const zoneSites = getSitesForZone(getCatalog(), val);
+              if (siteInput.value && !zoneSites.some(s => s.toLowerCase() === siteInput.value.trim().toLowerCase())) {
+                siteInput.value = "";
+              }
+              siteInput.placeholder = `Site/Bloc de ${val}...`;
+              setTimeout(() => openCombo("site", "sitesByZone"), 30);
+            }
+          }
+        };
+        dd.appendChild(div);
+      });
+    }
+
+    function closeAllCombos() {
+      document.querySelectorAll(".combo-dropdown.open").forEach(el => el.classList.remove("open"));
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".combo-wrap")) {
+        closeAllCombos();
+      }
+    });
+
+    /* =================================================================
+       7. CHECKLIST RENDERING (GROUPED BY CATEGORY + PAGE 1/2 & 2/2 SPLIT)
+       ================================================================= */
+    function renderChecklist(preserveExtra = true) {
+      const savedPerte = preserveExtra && document.getElementById("pertePuissance")
+        ? document.getElementById("pertePuissance").value
+        : "";
+
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      let lastCategory = "";
+      REPORT_CONFIG.checklist.forEach((item, index) => {
+        const num = index + 1;
+        const state = checkStates[num] || "";
+
+        // Category Banner
+        if (item.category !== lastCategory) {
+          lastCategory = item.category;
+          const catDiv = document.createElement("div");
+
+          // Page break right before "Panneau de brassage" (strict 2 pages: 1/2 and 2/2)
+          if (item.category === "Panneau de brassage") {
+            const p1EndWrap = document.createElement("div");
+            p1EndWrap.className = "page1-end-footer print-page-footer";
+            p1EndWrap.innerHTML = `<span>QC-INF-Glob</span><span>1/2</span>`;
+            container.appendChild(p1EndWrap);
+
+            catDiv.className = "check-category-header page-break-before";
+          } else {
+            catDiv.className = "check-category-header";
+          }
+
+          catDiv.innerHTML = `<span>${escapeHtml(item.category)}</span><span class="no-print" style="font-size:11px; opacity:0.75;">P / N / NA</span>`;
+          container.appendChild(catDiv);
+        }
+
+        const row = document.createElement("div");
+        row.className = `check-row ${state === "N" ? "status-N" : ""}`;
+        row.id = `check-row-${num}`;
+
+        const extraHtml = item.extraInputId
+          ? `<div class="extra-inline-field">
+               <span>${escapeHtml(item.extraLabel)}</span>
+               <input type="text" id="${item.extraInputId}" placeholder="Ex: -1.5 dB" value="${escapeHtml(savedPerte)}" />
+             </div>`
+          : "";
+
+        row.innerHTML = `
+          <div class="check-num">${num}</div>
+          <div class="check-desc-wrap">
+            <div class="check-desc">${escapeHtml(item.text)}</div>
+            ${extraHtml}
+          </div>
+          <div class="check-row-tools no-print">
+            <button type="button" class="mini-icon-btn" onclick="openChecklistItemModal('edit', ${index})" title="Modifier cette ligne">✏️</button>
+            <button type="button" class="mini-icon-btn del" onclick="deleteChecklistItem(${index})" title="Supprimer cette ligne">✕</button>
+          </div>
+          <div class="status-group" role="group" aria-label="Vérification ${num}">
+            <button type="button" class="status-btn ${state === "P" ? "active-P" : ""}" onclick="toggleCheck(${num}, 'P')">P</button>
+            <button type="button" class="status-btn ${state === "N" ? "active-N" : ""}" onclick="toggleCheck(${num}, 'N')">N</button>
+            <button type="button" class="status-btn ${state === "NA" ? "active-NA" : ""}" onclick="toggleCheck(${num}, 'NA')">NA</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function openChecklistItemModal(mode, index = -1) {
+      document.getElementById("checkEditIndex").value = mode === "edit" ? index : -1;
+      if (mode === "edit" && REPORT_CONFIG.checklist[index]) {
+        const item = REPORT_CONFIG.checklist[index];
+        document.getElementById("checklistModalTitle").textContent = `✏️ Modifier la ligne N° ${index + 1}`;
+        document.getElementById("checkCategoryInput").value = item.category;
+        document.getElementById("checkTextInput").value = item.text;
+      } else {
+        document.getElementById("checklistModalTitle").textContent = "✅ Ajouter une ligne de vérification";
+        document.getElementById("checkCategoryInput").value = "Armoire";
+        document.getElementById("checkTextInput").value = "";
+      }
+      document.getElementById("checklistModal").classList.add("open");
+    }
+
+    function saveChecklistItemFromModal() {
+      const idx = parseInt(document.getElementById("checkEditIndex").value, 10);
+      const category = document.getElementById("checkCategoryInput").value;
+      const text = document.getElementById("checkTextInput").value.trim();
+      if (!text) {
+        showToast("⚠️ Veuillez saisir le texte de vérification");
+        return;
+      }
+
+      if (idx >= 0 && REPORT_CONFIG.checklist[idx]) {
+        REPORT_CONFIG.checklist[idx].category = category;
+        REPORT_CONFIG.checklist[idx].text = text;
+        showToast("✅ Ligne modifiée");
+      } else {
+        let insertAt = REPORT_CONFIG.checklist.length;
+        for (let i = REPORT_CONFIG.checklist.length - 1; i >= 0; i--) {
+          if (REPORT_CONFIG.checklist[i].category === category) {
+            insertAt = i + 1;
+            break;
+          }
+        }
+        REPORT_CONFIG.checklist.splice(insertAt, 0, { category, text });
+        showToast("✅ Ligne ajoutée");
+      }
+
+      saveConfigToStorage();
+      renderChecklist(true);
+      closeModal("checklistModal");
+    }
+
+    function deleteChecklistItem(index) {
+      if (REPORT_CONFIG.checklist.length <= 1) {
+        showToast("⚠️ Le rapport doit contenir au moins une vérification");
+        return;
+      }
+      if (!confirm(`Supprimer la ligne N° ${index + 1} ?`)) return;
+
+      REPORT_CONFIG.checklist.splice(index, 1);
+      const updatedStates = {};
+      Object.keys(checkStates).forEach(k => {
+        const n = parseInt(k, 10);
+        if (n < index + 1) updatedStates[n] = checkStates[n];
+        else if (n > index + 1) updatedStates[n - 1] = checkStates[n];
+      });
+      checkStates = updatedStates;
+
+      saveConfigToStorage();
+      renderChecklist(true);
+      showToast("🗑️ Ligne supprimée");
+    }
+
+    function toggleCheck(num, value) {
+      checkStates[num] = checkStates[num] === value ? "" : value;
+      renderChecklist(true);
+
+      const values = Object.values(checkStates);
+      if (values.includes("N")) {
+        setInspectionResult("Négative", true);
+      }
+    }
+
+    function markAllPositive() {
+      REPORT_CONFIG.checklist.forEach((_, idx) => {
+        checkStates[idx + 1] = "P";
+      });
+      renderChecklist(true);
+      setInspectionResult("Positive", true);
+      showToast("Tous les points ont été marqués Positifs (P)");
+    }
+
+    function setInspectionResult(res, silent = false) {
+      inspectionResult = res;
+      const pBox = document.getElementById("choicePositive");
+      const nBox = document.getElementById("choiceNegative");
+      const pIcon = document.getElementById("iconPositive");
+      const nIcon = document.getElementById("iconNegative");
+
+      pBox.className = "result-choice";
+      nBox.className = "result-choice";
+      pIcon.textContent = "☐";
+      nIcon.textContent = "☐";
+
+      if (res === "Positive") {
+        pBox.classList.add("selected-positive");
+        pIcon.textContent = "☑";
+      } else if (res === "Négative") {
+        nBox.classList.add("selected-negative");
+        nIcon.textContent = "☑";
+      }
+      if (!silent) showToast(`Résultat : ${res}`);
+    }
+
+    /* =================================================================
+       8. SIGNATURE PADS (TOUCH & MOUSE)
+       ================================================================= */
+    const sigPads = {};
+
+    function initSignaturePad(canvasId, placeholderId) {
+      const canvas = document.getElementById(canvasId);
+      const placeholder = document.getElementById(placeholderId);
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const data = canvas.toDataURL();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#0f172a";
+        if (sigPads[canvasId] && !sigPads[canvasId].isEmpty) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = data;
+        }
+      }
+
+      sigPads[canvasId] = {
+        canvas,
+        ctx,
+        placeholder,
+        drawing: false,
+        isEmpty: true,
+        resize: resizeCanvas
+      };
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        sigPads[canvasId].drawing = true;
+        sigPads[canvasId].isEmpty = false;
+        placeholder.style.display = "none";
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!sigPads[canvasId].drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        sigPads[canvasId].drawing = false;
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      canvas.addEventListener("touchend", endDraw);
+
+      setTimeout(resizeCanvas, 50);
+      window.addEventListener("resize", resizeCanvas);
+    }
+
+    function clearSignature(who) {
+      const id = who === "contractor" ? "sigContractor" : "sigClient";
+      const pad = sigPads[id];
+      if (!pad) return;
+      pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+      pad.isEmpty = true;
+      pad.placeholder.style.display = "flex";
+    }
+
+    function getSignatureData(id) {
+      const pad = sigPads[id];
+      if (!pad || pad.isEmpty) return "";
+      return pad.canvas.toDataURL("image/png");
+    }
+
+    function loadSignatureData(id, dataUrl) {
+      const pad = sigPads[id];
+      if (!pad) return;
+      pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+      if (!dataUrl) {
+        pad.isEmpty = true;
+        pad.placeholder.style.display = "flex";
+        return;
+      }
+      pad.isEmpty = false;
+      pad.placeholder.style.display = "none";
+      const rect = pad.canvas.parentElement.getBoundingClientRect();
+      const img = new Image();
+      img.onload = () => {
+        pad.ctx.drawImage(img, 0, 0, rect.width || 300, rect.height || 105);
+      };
+      img.src = dataUrl;
+    }
+
+    /* =================================================================
+       9. LOCAL DATABASE CRUD + JSON IMPORT / EXPORT
+       ================================================================= */
+    function getDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function setDatabase(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      updateDbBadge();
+    }
+
+    function updateDbBadge() {
+      document.getElementById("dbCountBadge").textContent = getDatabase().length;
+    }
+
+    function collectFormData() {
+      const suffix = document.getElementById("reportNumSuffix").value.trim();
+      const fullNumber = suffix ? `${REPORT_PREFIX}${suffix}` : REPORT_PREFIX;
+
+      const metricsData = {};
+      REPORT_CONFIG.metrics.forEach(m => {
+        if (m.type === "elec_triple") {
+          metricsData.elec_3x2_5 = document.getElementById("elec_3x2_5")?.value.trim() || "";
+          metricsData.elec_3x6 = document.getElementById("elec_3x6")?.value.trim() || "";
+          metricsData.elec_terre = document.getElementById("elec_terre")?.value.trim() || "";
+          metricsData.elec_4x10 = document.getElementById("elec_4x10")?.value.trim() || "";
+        } else if (m.type === "disj_triple") {
+          metricsData.disj_16A = document.getElementById("disj_16A")?.value.trim() || "";
+          metricsData.disj_32A = document.getElementById("disj_32A")?.value.trim() || "";
+          metricsData.disj_63A = document.getElementById("disj_63A")?.value.trim() || "";
+        } else {
+          const el = document.getElementById("metric_" + m.id);
+          metricsData[m.id] = el ? el.value.trim() : "";
+        }
+      });
+
+      return {
+        id: currentReportId || "rep_glob_" + Date.now(),
+        reportPrefix: REPORT_PREFIX,
+        reportNumSuffix: suffix,
+        reportNumber: fullNumber,
+        date: document.getElementById("reportDate").value,
+        zone: document.getElementById("zone").value.trim(),
+        site: document.getElementById("site").value.trim(),
+        planFO: document.getElementById("planFO").value.trim(),
+        planCuivre: document.getElementById("planCuivre").value.trim(),
+        modelArmoire: document.getElementById("modelArmoire").value,
+        metrics: metricsData,
+        pertePuissance: document.getElementById("pertePuissance")?.value.trim() || "",
+        checks: { ...checkStates },
+        remarks: document.getElementById("remarks").value.trim(),
+        result: inspectionResult,
+        contractor: {
+          name: document.getElementById("contractorName").value.trim(),
+          date: document.getElementById("contractorDate").value,
+          signature: getSignatureData("sigContractor")
+        },
+        client: {
+          name: document.getElementById("clientName").value.trim(),
+          date: document.getElementById("clientDate").value,
+          signature: getSignatureData("sigClient")
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function saveCurrentReport() {
+      const data = collectFormData();
+      if (!data.reportNumSuffix) {
+        showToast("⚠️ Veuillez saisir le numéro séquentiel du rapport !");
+        document.getElementById("reportNumSuffix").focus();
+        return;
+      }
+
+      autoLearnCatalogValues(data.zone, data.site, data.planFO, data.planCuivre);
+
+      const db = getDatabase();
+      const existingIdx = db.findIndex(r => r.id === data.id);
+      if (existingIdx >= 0) {
+        db[existingIdx] = data;
+      } else {
+        db.unshift(data);
+      }
+
+      currentReportId = data.id;
+      setDatabase(db);
+
+      const nowStr = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("saveStatusText").innerHTML = `Enregistré (${nowStr}) <span class="hide-xs">• ${escapeHtml(data.reportNumber)}</span>`;
+      showToast(`✅ Rapport ${data.reportNumber} enregistré`);
+    }
+
+    function newReport(silent = false) {
+      currentReportId = null;
+      const today = new Date().toISOString().split("T")[0];
+      const nextNum = computeNextReportSuffix();
+
+      document.getElementById("reportNumSuffix").value = nextNum;
+      document.getElementById("reportDate").value = today;
+      document.getElementById("zone").value = "";
+      document.getElementById("site").value = "";
+      document.getElementById("site").placeholder = "Choisir ou saisir Site/Bloc...";
+      document.getElementById("planFO").value = "";
+      document.getElementById("planCuivre").value = "";
+      document.getElementById("modelArmoire").value = "";
+
+      SUBFIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      REPORT_CONFIG.metrics.forEach(m => {
+        if (m.type !== "elec_triple" && m.type !== "disj_triple") {
+          const el = document.getElementById("metric_" + m.id);
+          if (el) el.value = "";
+        }
+      });
+
+      document.getElementById("remarks").value = "";
+      document.getElementById("contractorName").value = "";
+      document.getElementById("contractorDate").value = today;
+      document.getElementById("clientName").value = "";
+      document.getElementById("clientDate").value = today;
+
+      checkStates = {};
+      renderChecklist(false);
+      if (document.getElementById("pertePuissance")) document.getElementById("pertePuissance").value = "";
+      setInspectionResult("", true);
+      clearSignature("contractor");
+      clearSignature("client");
+
+      document.getElementById("saveStatusText").innerHTML = `Nouveau (${REPORT_PREFIX}${nextNum}) <span class="hide-xs">• Non enregistré</span>`;
+      if (!silent) showToast(`Nouveau rapport prêt (${REPORT_PREFIX}${nextNum})`);
+    }
+
+    function loadReportIntoForm(id) {
+      const db = getDatabase();
+      const rec = db.find(r => r.id === id);
+      if (!rec) return;
+
+      currentReportId = rec.id;
+
+      let suffix = rec.reportNumSuffix || "";
+      if (!suffix && rec.reportNumber && rec.reportNumber.startsWith(REPORT_PREFIX)) {
+        suffix = rec.reportNumber.slice(REPORT_PREFIX.length);
+      }
+
+      document.getElementById("reportNumSuffix").value = suffix;
+      document.getElementById("reportDate").value = rec.date || "";
+      document.getElementById("zone").value = rec.zone || "";
+      const combinedSite = rec.bloc && rec.site && !rec.site.includes(rec.bloc)
+        ? `${rec.site} / ${rec.bloc}`
+        : (rec.site || rec.bloc || "");
+      document.getElementById("site").value = combinedSite;
+      document.getElementById("planFO").value = rec.planFO || "";
+      document.getElementById("planCuivre").value = rec.planCuivre || "";
+      document.getElementById("modelArmoire").value = rec.modelArmoire || "";
+
+      const mData = rec.metrics || {};
+      if (document.getElementById("elec_3x2_5")) document.getElementById("elec_3x2_5").value = mData.elec_3x2_5 || "";
+      if (document.getElementById("elec_3x6")) document.getElementById("elec_3x6").value = mData.elec_3x6 || "";
+      if (document.getElementById("elec_terre")) document.getElementById("elec_terre").value = mData.elec_terre || "";
+      if (document.getElementById("elec_4x10")) document.getElementById("elec_4x10").value = mData.elec_4x10 || "";
+      if (document.getElementById("disj_16A")) document.getElementById("disj_16A").value = mData.disj_16A || "";
+      if (document.getElementById("disj_32A")) document.getElementById("disj_32A").value = mData.disj_32A || "";
+      if (document.getElementById("disj_63A")) document.getElementById("disj_63A").value = mData.disj_63A || "";
+
+      REPORT_CONFIG.metrics.forEach(m => {
+        if (m.type !== "elec_triple" && m.type !== "disj_triple") {
+          const el = document.getElementById("metric_" + m.id);
+          if (el) el.value = (mData[m.id] !== undefined) ? mData[m.id] : "";
+        }
+      });
+
+      checkStates = rec.checks ? { ...rec.checks } : {};
+      renderChecklist(false);
+      if (document.getElementById("pertePuissance")) {
+        document.getElementById("pertePuissance").value = rec.pertePuissance || "";
+      }
+
+      document.getElementById("remarks").value = rec.remarks || "";
+      setInspectionResult(rec.result || "", true);
+
+      document.getElementById("contractorName").value = rec.contractor?.name || "";
+      document.getElementById("contractorDate").value = rec.contractor?.date || "";
+      loadSignatureData("sigContractor", rec.contractor?.signature || "");
+
+      document.getElementById("clientName").value = rec.client?.name || "";
+      document.getElementById("clientDate").value = rec.client?.date || "";
+      loadSignatureData("sigClient", rec.client?.signature || "");
+
+      closeModal("dbModal");
+      document.getElementById("saveStatusText").innerHTML = `Chargé <span class="hide-xs">• ${escapeHtml(rec.reportNumber)}</span>`;
+      showToast(`📂 Rapport ${rec.reportNumber} chargé`);
+    }
+
+    function deleteReport(id) {
+      if (!confirm("Supprimer définitivement ce rapport d'inspection ?")) return;
+      const db = getDatabase().filter(r => r.id !== id);
+      setDatabase(db);
+      if (currentReportId === id) currentReportId = null;
+      renderDbList();
+      showToast("🗑️ Rapport supprimé");
+    }
+
+    function clearAllDatabase() {
+      const db = getDatabase();
+      if (db.length === 0) return;
+      if (!confirm(`Voulez-vous vraiment supprimer les ${db.length} rapports enregistrés ?`)) return;
+      setDatabase([]);
+      currentReportId = null;
+      renderDbList();
+      showToast("Base de données vidée");
+    }
+
+    function exportDatabase() {
+      const db = getDatabase();
+      const catalog = getCatalog();
+      const payload = {
+        app: "Sonatrach-RETELEM-Inspection-Globale",
+        version: "4.1",
+        exportedAt: new Date().toISOString(),
+        totalReports: db.length,
+        config: REPORT_CONFIG,
+        catalog: catalog,
+        reports: db
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `BDD_Inspection_Globale_HassiRmel_${dateStamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`⬇️ Export JSON réussi (${db.length} rapport(s))`);
+    }
+
+    function triggerImport() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function importDatabase(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedReports = Array.isArray(parsed) ? parsed : (parsed.reports || []);
+          if (!Array.isArray(importedReports)) {
+            throw new Error("Format JSON invalide");
+          }
+
+          if (parsed.config && Array.isArray(parsed.config.metrics) && Array.isArray(parsed.config.checklist)) {
+            REPORT_CONFIG = parsed.config;
+            if (!REPORT_CONFIG.metrics.some(m => m.id === "typeDisjoncteur" || m.type === "disj_triple")) {
+              REPORT_CONFIG.metrics.push({ id: "typeDisjoncteur", label: "Type de disjoncteur", type: "disj_triple", unit: "" });
+            }
+            saveConfigToStorage();
+            renderInfoGrid(true);
+            renderChecklist(true);
+          }
+
+          if (parsed.catalog) {
+            const cat = getCatalog();
+            const mergedSitesByZone = JSON.parse(JSON.stringify(cat.sitesByZone || {}));
+            if (parsed.catalog.sitesByZone && typeof parsed.catalog.sitesByZone === "object") {
+              Object.entries(parsed.catalog.sitesByZone).forEach(([z, arr]) => {
+                if (Array.isArray(arr)) {
+                  mergedSitesByZone[z] = Array.from(new Set([...(mergedSitesByZone[z] || []), ...arr]));
+                }
+              });
+            }
+            const mergedCat = {
+              zones: Array.from(new Set([...cat.zones, ...(parsed.catalog.zones || [])])),
+              sitesByZone: mergedSitesByZone,
+              plansFO: Array.from(new Set([...cat.plansFO, ...(parsed.catalog.plansFO || [])])),
+              plansCuivre: Array.from(new Set([...cat.plansCuivre, ...(parsed.catalog.plansCuivre || [])]))
+            };
+            saveCatalog(mergedCat);
+          }
+
+          const currentDb = getDatabase();
+          const map = new Map(currentDb.map(item => [item.id, item]));
+          importedReports.forEach(rep => {
+            if (rep && rep.id) {
+              const repSiteBloc = rep.bloc && rep.site && !rep.site.includes(rep.bloc)
+                ? `${rep.site} / ${rep.bloc}`
+                : (rep.site || rep.bloc || "");
+              rep.site = repSiteBloc;
+              delete rep.bloc;
+              map.set(rep.id, rep);
+              autoLearnCatalogValues(rep.zone, repSiteBloc, rep.planFO, rep.planCuivre);
+            }
+          });
+
+          const merged = Array.from(map.values()).sort((a, b) =>
+            (b.updatedAt || "").localeCompare(a.updatedAt || "")
+          );
+          setDatabase(merged);
+          renderDbList();
+          showToast(`⬆️ Importation réussie (${importedReports.length} rapport(s))`);
+        } catch (err) {
+          alert("Erreur lors de l'importation du fichier JSON : format non reconnu.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =================================================================
+       10. MODAL & UI HELPERS
+       ================================================================= */
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove("open");
+    }
+
+    function openDbModal() {
+      renderDbList();
+      document.getElementById("dbModal").classList.add("open");
+    }
+
+    function renderDbList() {
+      const db = getDatabase();
+      const query = (document.getElementById("dbSearchInput").value || "").toLowerCase().trim();
+      const container = document.getElementById("dbListContainer");
+      const summary = document.getElementById("dbSummaryInfo");
+
+      const filtered = db.filter(r => {
+        const hay = `${r.reportNumber} ${r.zone} ${r.site || ""} ${r.bloc || ""} ${r.planFO || ""} ${r.planCuivre || ""} ${r.modelArmoire || ""} ${r.date} ${r.result}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      summary.textContent = `${filtered.length} rapport(s) affiché(s) sur ${db.length} enregistré(s)`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:28px; color:var(--text-muted); border:1px dashed var(--border); border-radius:10px;">
+            Aucun rapport trouvé dans la base locale.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        let badgeClass = "badge-pending";
+        let badgeLabel = "En cours";
+        if (r.result === "Positive") {
+          badgeClass = "badge-ok";
+          badgeLabel = "Positive";
+        } else if (r.result === "Négative") {
+          badgeClass = "badge-ko";
+          badgeLabel = "Négative";
+        }
+
+        const isActive = r.id === currentReportId ? "active-record" : "";
+        return `
+          <div class="db-item ${isActive}">
+            <div class="db-item-info">
+              <h4>${escapeHtml(r.reportNumber)} <span class="badge-pill ${badgeClass}">${badgeLabel}</span></h4>
+              <div class="db-item-meta">
+                <span>📅 ${escapeHtml(r.date || "—")}</span>
+                <span>📍 Zone: <strong>${escapeHtml(r.zone || "—")}</strong></span>
+                <span>🏭 Site/Bloc: <strong>${escapeHtml(r.site || r.bloc || "—")}</strong></span>
+                <span>🗄️ Armoire: <strong>${escapeHtml(r.modelArmoire || "—")}</strong></span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadReportIntoForm('${r.id}')">Ouvrir</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${r.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
